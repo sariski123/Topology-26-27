@@ -6,7 +6,7 @@ Sea $X$ un espacio topol\'ogico
     Un \textbf{recubrimiento} de $X$ es una familia de abiertos $\{U_i\}_{i \in I}$ tal que $\displaystyle X = \bigcup_{i \in I} U_i$. 
 \end{defi}
 \begin{defi}
-    Un espacio topol\'ogico $X$ es \textbf{compacto} si \underline{para todo} recubrimiento $\{U_i\}_{i \in I}$ existe un subrrecubrimiento finito, es decir, existen $i_1, \ldots, i_r \in I$ tal que $\{U_{i_1}, \ldots, U_{i_r}\}$ recubren $X$
+    Un espacio topol\'ogico $X$ es \textbf{compacto} si \underline{para todo} recubrimiento $\{U_i\}_{i \in I}$ existe un subrecubrimiento finito, es decir, existen $i_1, \ldots, i_r \in I$ tal que $\{U_{i_1}, \ldots, U_{i_r}\}$ recubren $X$
 \end{defi}
 \begin{ejem}
 $\bb R$ no es compacto. $\{U_n = (-n,n): n \in \bb N\}$ recubrimiento de $\bb R$. Si existen $n_1, \ldots, n_r \in \bb N$ tal que 
@@ -23,14 +23,14 @@ $Y \subset X$ es subespacio compacto $\iff$ para toda familia de abiertos $\{U_i
 \end{prop}
 \begin{dem} \,
 \begin{itemize}
-    \item[$\Rightarrow)$] $Y\subset \displaystyle \bigcup_{i \in I} U_i$, entonces $Y= \displaystyle \bigcup_{i \in I} (U_i\cap Y)$ y $ U_i\cap Y \in \mc T_X|_Y$, luego por ser $Y$ compacto, y tener un subrrecubrimiento finito, entonces
+    \item[$\Rightarrow)$] $Y\subset \displaystyle \bigcup_{i \in I} U_i$, entonces $Y= \displaystyle \bigcup_{i \in I} (U_i\cap Y)$ y $ U_i\cap Y \in \mc T_X|_Y$, luego por ser $Y$ compacto, y tener un subrecubrimiento finito, entonces
     $$Y = \bigcup_{j=1}^r U_{i_j} \cap Y \subset \bigcup_{j=1}^r U_{i_j}$$
     Por tanto, $\{U_{i_1}, \ldots, U_{i_r}\}$ recubre a $Y$.
     \item[$\Leftarrow)$] Sea $\{ V_i \}_{i\in I}$ recubrimiento de $Y$ por abiertos de $Y$, entonces existen $\{U_i\}_{i\in I}$ abiertos de $X$ tal que $U_i \cap Y = V_i\, \forall i \in I$. 
     $$Y = \bigcup_{i\in I} V_i = \bigcup_{i\in I} (U_i \cap Y) \subset \bigcup_{i\in I} U_i$$
     por lo que existen $i_1, \ldots, i_r \in I$ tales que $Y \subset (U_{i_1} \cup \cdots \cup U_{i_r})$, luego
     $$Y = Y \cap Y \subset (U_{i_1} \cup \cdots \cup U_{i_r}) \cap Y = \underbrace{(U_{i_1}\cap Y)}_{V_{i_1}} \cup \cdots \cup \underbrace{(U_{i_r}\cap Y)}_{V_{i_r}}$$
-    por lo que $Y = V_{i_1} \cup \cdots \cup V_{i_r}$, lo que demuestra que $\{V_{i_1}, \ldots, V_{i_r}\}$ es un subrrecubrimiento finito de $Y$, por lo que $(Y,\mc T_X|_Y)$ es compacto. 
+    por lo que $Y = V_{i_1} \cup \cdots \cup V_{i_r}$, lo que demuestra que $\{V_{i_1}, \ldots, V_{i_r}\}$ es un subrecubrimiento finito de $Y$, por lo que $(Y,\mc T_X|_Y)$ es compacto. 
 \end{itemize}
 \end{dem}
 \begin{prop}[Todo cerrado de un compacto es compacto]
@@ -111,6 +111,7 @@ Aplicando ahora $f$ a ambos miembros y recordando que $f(f^{-1}(B)) \subseteq B$
 \]
 Hemos encontrado así una subfamilia finita $\{V_{i_1}, \dots, V_{i_r}\}$ que recubre a $f(X)$, por lo que $f(X)$ es compacto.
 \end{dem}
+\section{Compacidad en $\bb R$}
 \begin{ejer}
 $\bb R^n$ no es compacto $\forall n$. 
 \end{ejer}\begin{dem}
@@ -120,77 +121,43 @@ Por la proposici\'on anterior la imagen continua de un compacto es compacta. Si 
 \end{dem}
 
 %30/11/2026
-
 \begin{prop}
     Todo intervalo cerrado $[a,b] \subset \bb R$ es compacto.
-\end{prop}\begin{dem}[Ejercicio]
-Si $a = b$, el intervalo $[a,b] = \{a\}$ es finito y, por tanto, trivialmente compacto. Supongamos entonces que $a < b$.
+\end{prop}
+\begin{dem}[Ejercicio]
+Basta probar que todo recubrimiento $\{U_i\}_{i \in I}$ de $[a,b]$ por abiertos de $\bb R$ admite un subrecubrimiento finito. Definimos
+\[
+    A \coloneqq \big\{ x \in [a,b] \mid [a,x] \text{ admite un subrecubrimiento finito de } \{U_i\}_{i \in I} \big\}.
+\]
+Como $a$ pertenece a alg\'un $U_i$, se tiene $a \in A$, luego $A \neq \emptyset$. Al estar acotado superiormente por $b$, existe $c \coloneqq \sup A \in [a,b]$.
 
-Sea $\{V_i\}_{i \in I}$ un recubrimiento por abiertos de $[a,b]$ con la topolog\'ia inducida por la usual de $\bb R$. Para cada $i \in I$, existe un abierto $U_i \subset \bb R$ tal que $V_i = U_i \cap [a,b]$, verific\'andose que
+Dado que $c \in [a,b]$, existe $i_0 \in I$ tal que $c \in U_{i_0}$, y por ser $U_{i_0}$ abierto existe $\varepsilon > 0$ con $(c - \varepsilon, c + \varepsilon) \subseteq U_{i_0}$. Por definici\'on de supremo, existe $x \in A$ tal que $c - \varepsilon < x \le c$, de modo que $[a,x] \subseteq U_{i_1} \cup \cdots \cup U_{i_k}$ para ciertos $i_1, \ldots, i_k \in I$. Como $[x,c] \subseteq (c - \varepsilon, c + \varepsilon) \subseteq U_{i_0}$, obtenemos
 \[
-    [a,b] \subseteq \bigcup_{i \in I} U_i.
+    [a,c] = [a,x] \cup [x,c] \subseteq U_{i_1} \cup \cdots \cup U_{i_k} \cup U_{i_0},
 \]
-Bastará encontrar un n\'umero finito de abiertos de $\{U_i\}_{i \in I}$ que recubran $[a,b]$. Para ello, definimos el conjunto:
-\[
-    A := \big\{ x \in [a,b] \mid [a,x] \text{ puede recubrirse por un n\'umero finito de abiertos de } \{U_i\}_{i \in I} \big\}.
-\]
+por lo que $c \in A$.
 
-Observemos que:
-\begin{itemize}
-    \item $A \neq \emptyset$: como $a \in [a,b]$, existe alg\'un $i_0 \in I$ tal que $a \in U_{i_0}$, luego $[a,a] = \{a\} \subseteq U_{i_0}$ y, por tanto, $a \in A$.
-    \item $A$ est\'a acotado superiormente por $b$, ya que $A \subseteq [a,b]$.
-\end{itemize}
-Por el axioma del supremo en $\bb R$, existe $c := \sup A$, y adem\'as $a \le c \le b$.
-
-Dado que $c \in [a,b] \subseteq \bigcup_{i \in I} U_i$, existe un \'indice $i_0 \in I$ tal que $c \in U_{i_0}$. Al ser $U_{i_0}$ abierto en $\bb R$, existe $\varepsilon > 0$ tal que
-\[
-    (c - \varepsilon, c + \varepsilon) \subseteq U_{i_0}.
-\]
-
-\medskip
-\noindent \textbf{Paso 1: Probamos que $c \in A$.}
-Como $c = \sup A$ y $c - \varepsilon < c$, el n\'umero $c - \varepsilon$ no es cota superior de $A$, por lo que existe $x \in A$ tal que
-\[
-    c - \varepsilon < x \le c.
-\]
-Al pertenecer $x$ a $A$, existen finitos \'indices $i_1, \dots, i_k \in I$ tales que $[a,x] \subseteq U_{i_1} \cup \dots \cup U_{i_k}$. Por otro lado, como $c - \varepsilon < x \le c < c + \varepsilon$, se cumple $[x, c] \subseteq (c - \varepsilon, c + \varepsilon) \subseteq U_{i_0}$. Uniendo ambos intervalos:
-\[
-    [a,c] = [a,x] \cup [x,c] \subseteq U_{i_1} \cup \dots \cup U_{i_k} \cup U_{i_0}.
-\]
-Hemos obtenido un subrecubrimiento finito de $[a,c]$, luego $c \in A$.
-
-\noindent \textbf{Paso 2: Probamos que $c = b$.}
-Supongamos por reducci\'on al absurdo que $c < b$. Tomemos un punto $y \in \bb R$ tal que
-\[
-    c < y < \min\{b, \, c + \varepsilon\}.
-\]
-Entonces $y \in [a,b]$ y $[c, y] \subseteq (c - \varepsilon, c + \varepsilon) \subseteq U_{i_0}$. Utilizando el subrecubrimiento finito de $[a,c]$ hallado en el paso anterior, obtenemos:
-\[
-    [a,y] = [a,c] \cup [c,y] \subseteq U_{i_1} \cup \dots \cup U_{i_k} \cup U_{i_0}.
-\]
-Esto implica que $y \in A$, lo cual contradice que $c = \sup A$ puesto que $y > c$.
-
-Por consiguiente, $c = b$. Como por el Paso 1 sabemos que $c \in A$, concluimos que $b \in A$; es decir, $[a,b]$ admite un subrecubrimiento finito $\{U_{i_1}, \dots, U_{i_k}, U_{i_0}\}$ (y, por ende, $\{V_{i_1}, \dots, V_{i_k}, V_{i_0}\}$). Por tanto, $[a,b]$ es compacto.
+Adem\'as, necesariamente $c = b$: si fuese $c < b$, tomando $y \in (c, \min\{b, c + \varepsilon\})$ se cumplir\'ia $[c,y] \subseteq U_{i_0}$, luego $[a,y] = [a,c] \cup [c,y] \subseteq U_{i_1} \cup \cdots \cup U_{i_k} \cup U_{i_0}$ y $y \in A$, contradiciendo que $c = \sup A$. Por tanto, $b = c \in A$ y $[a,b]$ es compacto.
 \end{dem}
 \begin{cor}
 En $\bb R$, un subespacio es compacto $\iff$ es cerrado y acotado, con la m\'etrica usual de $\bb R$, $(\bb R, \mc T_d)$. Acotado es un concepto m\'etrico, mientras compacto y cerrado son topol\'ogicos. Es importante saber con qu\'e m\'etrica es acotado.  
 \end{cor}
 \begin{dem} \, 
     \begin{itemize}
-        \item[$\Rightarrow)$] Un compacto en un $T_2$ es cerrado, luego por ser $\bb R$ separado, todo subespacio $Y$ compacto es cerrado. Adem\'as, como $ \displaystyle Y \subset \bb R = \bigcup_{n\in \bb N} (-n_i,n_i)$, por ser $Y$ compacto existen $n_1, \ldots, n_r \in \bb N$ tales que $\displaystyle Y \subset \bigcup_{i=1}^r (-n,n) = (-m,m)$ siendo $m=\max\{n_1, \ldots, n_r\} \Rightarrow Y$ es acotado.
+        \item[$\Rightarrow)$] Un compacto en un $T_2$ es cerrado, luego por ser $\bb R$ separado, todo subespacio $Y$ compacto es cerrado. Adem\'as, como $ \displaystyle Y \subset \bb R = \bigcup_{n\in \bb N} (-n,n)$, por ser $Y$ compacto existen $n_1, \ldots, n_r \in \bb N$ tales que $\displaystyle Y \subset \bigcup_{i=1}^r (-n_i,n_i) = (-m,m)$ siendo $m=\max\{n_1, \ldots, n_r\} \Rightarrow Y$ es acotado.
         \item[$\Leftarrow)$] Sea $Y \subset \bb R$ cerrado acotado. Por ser acotado existen $a,b\in \bb R$ tales que $Y \subset [a,b]$, pero $[a,b]$ es compacto por la proposici\'on anterior, y como $Y$ es cerrado en $\bb R$, entonces es cerrado en $[a,b]$ y cerrado de compacto $\Rightarrow Y$ es compacto.  
     \end{itemize}
 \end{dem}
-
+\section{Producto de compactos}
 \begin{teo}
 [de Tychonoff] Sean $\{X_i\}_{i \in I}$ espacios topol\'ogicos, $\displaystyle \prod_{i \in I} X_i$ es compacto $\iff$ cada $X_i$ es compacto $\forall \, i \in I$.
 \end{teo}
+\begin{dem} Es trivial usando el siguiente lema. Se hace para recubrimientos por abiertos de la subbase, que son $\{\pi_i^{-1}(U_i)\}_{i \in I}$.    
+\end{dem}
 \begin{lem} Un espacio topol\'ogico es compacto $\iff$ verifica la definic\'on de compacto para recubrimientos por abiertos de una subbase. 
 \end{lem}
 \begin{dem}
     Demostrar (Kelley). 
-\end{dem}
-\begin{dem}[del teorema] Es trivial usando el lema. Se hace para recubrimientos por abiertos de la subbase, que son $\{\pi_i^{-1}(U_i)\}_{i \in I}$.    
 \end{dem}
 \begin{lem}
     [del tubo o entorno tubular] Sean $X,Y$ espacios topol\'ogicos con $Y$ compacto. Sea $U\subset X\times Y$ tal que existe un punto $x_o \in X$ tal que $\{x_o\} \times Y \subset U$. 
@@ -291,12 +258,76 @@ En $\bb R$, un subespacio es compacto $\iff$ es cerrado y acotado, con la m\'etr
         \item[$\Leftarrow)$] Demostraremos el caso en que $I$ es finito, $I = \{1,\ldots, n\}$. Se procede por inducci\'on sobre $n$. 
         \begin{enumerate}
             \item Si $n=1$, $\prod_{i=1}^{n}X_i = X_1$ que es compacto.
-            \item Si $n=2$, sean $X,Y$ espacios topol\'ogicos compactos, veamos $X\times Y$ es compacto. Sea $\{U_i\}_{i\in I}$ recubrimiento por abiertos de $X\times Y$. Para cada $x\in X$, $\{x\}\times Y\subset X\times Y = \bigcup_{i\in I} U_i$ y como $\{x\} \times Y \simeq Y$ son homeomorfos, $\{x\} \times Y$ es compacto (lo es $Y$), luego existen $U_{i_1}, \ldots, U_{i_r}$ tal que $\{x\}\times Y \subset U_{i_1}^x \cup \ldots \cup U_{i_r}^x \eqqcolon U_x$ y es uni\'on finita de abiertos del recubrimiento. Aplicando el lema del tubo, existe abierto $x \in W_{x}\subset X$ tal que $W_{x} \times Y \subset U_x$, luego $\{W_x\}_{x\in X}$ es recubrimiento de $X$, finito porque $X$ es compacto, luego existen $\{x_1, \ldots, x_n\}\subset X$ tal que $X = W_{x_1} \cup \cdots \cup W_{x_n}$. As\'i pues
+            \item Si $n=2$, sean $X,Y$ espacios topol\'ogicos compactos, veamos $X\times Y$ es compacto. Sea $\{U_i\}_{i\in I}$ recubrimiento por abiertos de $X\times Y$. Para cada $x\in X$, $\{x\}\times Y\subset X\times Y = \bigcup_{i\in I} U_i$ y como $\{x\} \times Y \simeq Y$ son homeomorfos, $\{x\} \times Y$ es compacto (lo es $Y$), luego existen $U_{i_1}, \ldots, U_{i_r}$ tal que $\{x\}\times Y \subset U_{i_1}^x \cup \cdots \cup U_{i_r}^x \eqqcolon U_x$ y es uni\'on finita de abiertos del recubrimiento. Aplicando el lema del tubo, existe abierto $x \in W_{x}\subset X$ tal que $W_{x} \times Y \subset U_x$, luego $\{W_x\}_{x\in X}$ es recubrimiento de $X$, finito porque $X$ es compacto, luego existen $\{x_1, \ldots, x_n\}\subset X$ tal que $X = W_{x_1} \cup \cdots \cup W_{x_n}$. As\'i pues
             $$X\times Y = \left( \bigcup_{i=1}^n W_{x_i} \right) \times Y = \bigcup_{i=1}^n \left( W_{x_i} \times Y \right) \subseteq (=) \bigcup_{i=1}^n U_{x_i} $$
-            y como es $U_{x_i}$ uni\'on finita de abiertos del recubrimiento, se tiene una uni\'on finita de uniones finitas, luego es uni\'on finita de abiertos del recubrimiento, por lo que como recubren $X\times Y$ es un subrrecubrimiento finito de un recubrimiento, asegurando as\'i que $X\times Y$ es compacto.  
+            y como es $U_{x_i}$ uni\'on finita de abiertos del recubrimiento, se tiene una uni\'on finita de uniones finitas, luego es uni\'on finita de abiertos del recubrimiento, por lo que como recubren $X\times Y$ es un subrecubrimiento finito de un recubrimiento, asegurando as\'i que $X\times Y$ es compacto.  
             \item Caso $n$: Hip\'otesis de inducci\'on $\{X_i\}_{i=1}^{n-1}$ compactos $\Rightarrow \displaystyle \prod_{i=1}^{n-1} X_i$ es compacto. Se tiene que 
             $$\prod_{i=1}^{n} X_i = \prod_{i=1}^{n-1} X_i \times X_n$$
             como $\displaystyle \prod_{i=1}^{n-1} X_i$ es compacto por hip\'otesis y $X_n$ tambi\'en es compacto, entonces $\displaystyle\prod_{i=1}^{n} X_i$ es compacto por el caso $n=2$. 
         \end{enumerate}
     \end{enumerate}
-\end{dem}
+\end{dem}\begin{ejem}
+La hip\'otesis de compacidad sobre $Y$ en el lema del tubo es imprescindible. Consideremos $X = Y = \bb R$ con la topolog\'ia usual y la gr\'afica de la funci\'on $f(x) = \frac{1}{x}$ (para $x \neq 0$):
+\[
+    \Gamma_f = \left\{\left(x, \frac{1}{x}\right) \in \bb R^2 \;\middle|\; x \in \bb R - \{0\}\right\} = \{(x,y) \in \bb R^2 \mid xy = 1\}.
+\]
+Como la aplicaci\'on $g \colon \bb R^2 \to \bb R$ dada por $g(x,y) = xy$ es continua y $\{1\} \subset \bb R$ es cerrado, $\Gamma_f = g^{-1}(\{1\})$ es cerrado en $\bb R^2$. Por tanto, su complementario
+\[
+    U \coloneqq \bb R^2 - \Gamma_f = \{(x,y) \in \bb R^2 \mid xy \neq 1\}
+\]
+es un abierto de $\bb R \times \bb R$ que contiene a la fibra vertical $\{0\} \times \bb R$ (pues $0 \cdot y = 0 \neq 1$ para todo $y \in \bb R$).
+
+Sin embargo, no existe ning\'un abierto $W \subset \bb R$ con $0 \in W$ tal que $W \times \bb R \subset U$ (es decir, ning\'un entorno tubular vertical de $\{0\} \times \bb R$ que no corte a $\Gamma_f$). En efecto, para cualquier abierto $W$ con $0 \in W$, existe $\varepsilon > 0$ tal que $(-\varepsilon, \varepsilon) \subset W$; tomando cualquier $x \in (0, \varepsilon)$, el punto $\left(x, \frac{1}{x}\right)$ pertenece a $W \times \bb R$ pero tambi\'en a $\Gamma_f$, luego $\left(x, \frac{1}{x}\right) \notin U$. Esto ocurre porque el factor $Y = \bb R$ no es compacto.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+
+    % --- Abierto U = R^2 \ Gamma_f (fondo) ---
+    \fill[blue!7] (-3.2, -3.2) rectangle (3.2, 3.2);
+    \node[blue!80!black, font=\small] at (-2.05, 2.55) {$U = \mathbb{R}^2 - \Gamma_f$};
+
+    % --- Tubo candidato W x R = (-eps, eps) x R ---
+    \fill[teal!18] (-0.85, -3.2) rectangle (0.85, 3.2);
+    \draw[teal!75!black, thick, dashed] (-0.85, -3.2) -- (-0.85, 3.2);
+    \draw[teal!75!black, thick, dashed] (0.85, -3.2) -- (0.85, 3.2);
+
+    % Etiqueta del tubo con flecha en el 2º cuadrante (zona despejada)
+    \node[teal!75!black, font=\small] (tubo) at (-2.15, 1.25) {$W \times \mathbb{R}$};
+    \draw[->, teal!75!black, thick] (tubo.east) -- (-0.55, 1.25);
+
+    % --- Eje X ---
+    \draw[->, thick] (-3.4, 0) -- (3.55, 0) node[right, font=\small] {$X = \mathbb{R}$};
+
+    % --- Fibra vertical {0} x R (eje Y) ---
+    \draw[<->, red!75!black, very thick] (0, -3.35) -- (0, 3.45)
+        node[above, red!75!black, font=\small] {$\{0\} \times \mathbb{R}$};
+
+    % --- Intervalo abierto W = (-eps, eps) sobre el eje X ---
+    \draw[teal!75!black, very thick] (-0.85, 0) -- (0.85, 0);
+    \draw[teal!75!black, thick, fill=white] (-0.85, 0) circle (2pt)
+        node[below left=2pt, font=\scriptsize] {$-\varepsilon$};
+    \draw[teal!75!black, thick, fill=white] (0.85, 0) circle (2pt)
+        node[below right=2pt, font=\scriptsize] {$\varepsilon$};
+    \filldraw[red!75!black] (0, 0) circle (2pt)
+        node[below left=2pt, font=\scriptsize] {$0$};
+
+    % --- Gráfica de f(x) = 1/x (cerrado excluido de U) ---
+    \begin{scope}
+        \clip (-3.2, -3.2) rectangle (3.2, 3.2);
+        \draw[orange!85!black, very thick, smooth, samples=80, domain=0.3125:3.2]
+            plot (\x, {1/\x});
+        \draw[orange!85!black, very thick, smooth, samples=80, domain=-3.2:-0.3125]
+            plot (\x, {1/\x});
+    \end{scope}
+
+    \node[orange!85!black, font=\footnotesize] at (2.35, 0.85) {$\Gamma_f \colon y = \frac{1}{x}$};
+
+    % --- Punto de corte dentro del tubo ---
+    \filldraw[orange!85!black] (0.5, 2.0) circle (2.2pt);
+    \node[orange!85!black, font=\footnotesize, align=left] (corte) at (2.4, 2.45)
+        {$\left(x, \frac{1}{x}\right) \in (W \times \mathbb{R}) \cap \Gamma_f$};
+    \draw[->, orange!85!black, thick] (corte.west) -- (0.58, 2.03);
+
+\end{tikzpicture}
+\end{center}
+\end{ejem}
