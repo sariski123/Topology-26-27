@@ -118,3 +118,138 @@ Consideramos la proyecci\'on can\'onica $\pi_1: \bb R^n \longrightarrow \bb R$ q
 
 Por la proposici\'on anterior la imagen continua de un compacto es compacta. Si $\bb R^n$ fuera compacto, su imagen por $\pi_1$, $\pi_1(\bb R^n) = \bb R$ debe ser compacto, pero sabemos que $\bb R$ no es compacto. Por tanto $\bb R^n$ no es compacto.  
 \end{dem}
+
+%30/11/2026
+
+\begin{prop}
+    Todo intervalo cerrado $[a,b] \subset \bb R$ es compacto.
+\end{prop}
+\begin{dem}
+Demostrar.
+\end{dem}
+\begin{cor}
+En $\bb R$, un subespacio es compacto $\iff$ es cerrado y acotado, con la m\'etrica usual de $\bb R$, $(\bb R, \mc T_d)$. Acotado es un concepto m\'etrico, mientras compacto y cerrado son topol\'ogicos. Es importante saber con qu\'e m\'etrica es acotado.  
+\end{cor}
+\begin{dem} \, 
+    \begin{itemize}
+        \item[$\Rightarrow)$] Un compacto en un $T_2$ es cerrado, luego por ser $\bb R$ separado, todo subespacio $Y$ compacto es cerrado. Adem\'as, como $Y \subset \bb R = \bigcup_{n\in \bb N} (-n,n)$, por ser $Y$ compacto existen $n_1, \ldots, n_r \in \bb N$ tales que $Y \subset \bigcup_{i=1}^r (-n,n) = (-m,m)$ siendo $m=\max\{n_1, \ldots, n_r\} \Rightarrow Y$ es acotado.
+        \item[$\Leftarrow)$] Sea $Y \subset \bb R$ cerrado acotado. Por ser acotado existen $a,b\in \bb R$ tal que $Y \subset [a,b]$, pero $[a,b]$ es compacto por la proposici\'on anterior, y como $Y$ es cerrado en $\bb R$, entonces es cerrado en $[a,b]$ y cerrado de compacto $\Rightarrow Y$ es compacto.  
+    \end{itemize}
+\end{dem}
+
+\begin{teo}
+[de Tychonoff] Sean $\{X_i\}_{i \in I}$ espacios topol\'ogicos, $\prod_{i \in I} X_i$ es compacto $\iff$ cada $X_i$ es compacto $\forall i \in I$.
+\end{teo}
+\begin{lem} Un espacio topol\'ogico es compacto $\iff$ verifica la definic\'on de compacto para recubrimientos por abiertos de una subbase. 
+\end{lem}
+\begin{dem}
+    Demostrar (Kelly). 
+\end{dem}
+\begin{dem}[del teorema] Es trivial usando el lema. Se hace para recubrimientos por abiertos de la subbase, que son $\{\pi_i^{-1}(U_i)\}_{i \in I}$.    
+\end{dem}
+\begin{lem}
+    [del tubo o entorno tubular] Sean $X,Y$ espacios topol\'ogicos con $Y$ compacto. Sea $U\subset X\times Y$ tal que existe un punto $x_o \in X$ tal que $\{x_o\} \times Y \subset U$. 
+    \begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+
+    % --- Espacio producto X x Y ---
+    \fill[gray!6] (0, 0.6) rectangle (7.8, 3.8);
+    \draw[gray!45] (0, 0.6) -- (7.8, 0.6);
+    \draw[gray!45] (0, 3.8) -- (7.8, 3.8);
+    \node[gray!75!black, font=\footnotesize] at (7.3, 3.45) {$X \times Y$};
+
+    % --- Abierto U \subset X x Y ---
+    \fill[blue!10]
+        (2.0, 0.6)
+        .. controls (1.0, 1.2) and (1.1, 1.8) .. (2.1, 2.3)
+        .. controls (2.6, 2.55) and (2.6, 2.85) .. (1.7, 3.3)
+        .. controls (1.3, 3.5) and (1.5, 3.7) .. (1.9, 3.8)
+        -- (6.3, 3.8)
+        .. controls (5.7, 3.4) and (5.7, 2.9) .. (6.5, 2.35)
+        .. controls (7.3, 1.8) and (7.2, 1.2) .. (6.3, 0.9)
+        .. controls (6.0, 0.8) and (6.2, 0.7) .. (6.5, 0.6)
+        -- cycle;
+
+    % Bordes laterales discontinuos de U (abierto en X x Y)
+    \draw[blue!75!black, thick, dashed]
+        (2.0, 0.6)
+        .. controls (1.0, 1.2) and (1.1, 1.8) .. (2.1, 2.3)
+        .. controls (2.6, 2.55) and (2.6, 2.85) .. (1.7, 3.3)
+        .. controls (1.3, 3.5) and (1.5, 3.7) .. (1.9, 3.8);
+    \draw[blue!75!black, thick, dashed]
+        (6.3, 3.8)
+        .. controls (5.7, 3.4) and (5.7, 2.9) .. (6.5, 2.35)
+        .. controls (7.3, 1.8) and (7.2, 1.2) .. (6.3, 0.9)
+        .. controls (6.0, 0.8) and (6.2, 0.7) .. (6.5, 0.6);
+    \node[blue!80!black, font=\small] at (6.35, 1.85) {$U$};
+
+    % --- Tubo W_{x_o} x Y ---
+    \fill[teal!18] (2.8, 0.6) rectangle (5.6, 3.8);
+    \draw[teal!75!black, thick, dashed] (2.8, 0.6) -- (2.8, 3.8);
+    \draw[teal!75!black, thick, dashed] (5.6, 0.6) -- (5.6, 3.8);
+
+    % Líneas guía hacia el eje X
+    \draw[teal!60!black, dotted] (2.8, 0) -- (2.8, 0.6);
+    \draw[teal!60!black, dotted] (5.6, 0) -- (5.6, 0.6);
+    \draw[red!60!black, dotted] (4.2, 0) -- (4.2, 0.6);
+
+    % --- Fibra {x_o} x Y ---
+    \draw[red!75!black, very thick] (4.2, 0.6) -- (4.2, 3.8);
+    \filldraw[red!75!black] (4.2, 0.6) circle (1.6pt);
+    \filldraw[red!75!black] (4.2, 3.8) circle (1.6pt);
+    \node[red!75!black, right=2pt, font=\footnotesize] at (4.2, 2.2) {$\{x_o\} \times Y$};
+
+    % --- Ejes X e Y ---
+    \draw[->, thick] (-0.3, 0) -- (8.2, 0) node[right] {$X$};
+    \draw[->, thick] (0, -0.3) -- (0, 4.4);
+
+    % Espacio compacto Y en el eje vertical
+    \draw[black, very thick] (0, 0.6) -- (0, 3.8);
+    \filldraw[black] (0, 0.6) circle (1.8pt);
+    \filldraw[black] (0, 3.8) circle (1.8pt);
+    \node[left=4pt, align=center, font=\small] at (0, 2.2) {$Y$\\[-2pt]{\scriptsize (compacto)}};
+
+    % Entorno abierto W_{x_o} y punto x_o en el eje horizontal
+    \draw[teal!75!black, very thick] (2.8, 0) -- (5.6, 0);
+    \draw[teal!75!black, thick, fill=white] (2.8, 0) circle (2pt);
+    \draw[teal!75!black, thick, fill=white] (5.6, 0) circle (2pt);
+    \filldraw[red!75!black] (4.2, 0) circle (2pt) node[below=3pt, font=\small] {$x_o$};
+
+    % --- Llaves explicativas ---
+    \draw[decorate, decoration={brace, amplitude=5pt}, thick, teal!75!black]
+        (2.8, 3.92) -- (5.6, 3.92)
+        node[midway, above=6pt, font=\small] {$W_{x_o} \times Y$};
+
+    \draw[decorate, decoration={brace, amplitude=5pt, mirror}, thick, teal!75!black]
+        (2.8, -0.58) -- (5.6, -0.58)
+        node[midway, below=6pt, font=\small] {$W_{x_o}$};
+
+\end{tikzpicture}
+\end{center}
+    Entonces se verifica que existe un abierto $W_{x_o}\subset X$ con $x_o \in W_{x_o}$ tal que $W_{x_o} \times Y \subset U$. 
+\end{lem}
+\begin{dem}
+    [del lema] Se verifica que $\{x_o \}\times Y \simeq Y$ son homeomorfos, de forma que $\{x_o \}\times Y\subset X \times Y$ es compacto. Adem\'as, para cada $y\in Y$, $(x_o, y) \in \{x_o\}\times Y\subset U$. Como tenemos una base de abiertos, las cajas, entonces existe un abierto b\'asico $W_{x_o}^y \times V_y$ con $x_o \in W_{x_o}^y\subset X$ abierto e $y \in V_y \subset Y$ abierto, tal que $W_{x_o}^y \times V_y \subset U$. Entonces $Y = \bigcup_{y\in Y} V_y$ es recubrimiento de $Y$, por lo que como $Y$ es compacto, existen $\{y_1, \ldots, y_r\} \subset Y$ tal que $Y = \bigcup_{i=1}^r V_{y_i}$, que tienen sus correspondientes $W_{x_o}^{y_i}$, de forma que definiendo
+    $$W_{x_o} \coloneqq W_{x_o}^{y_1} \cap  \cdots \cap  W_{x_o}^{y_r}$$
+    que es abierto por ser interssci\'on finita de abiertos, y como $x_o \in W_{x_o}^{y_i} \Rightarrow x_o \in W_{x_o}$. Veamos que $W_{x_o}\times Y \subset U$. Para ello, veamos que $W_{x_o}\times V_{y_1} \subset W_{x_o}^{y_i} \times V_{y_i}\subset U \Rightarrow \bigcup_{i=1}^r (W_{x_o} \times V_{y_i}) \subset U$ pero como $W_{x_o}$ no depende de $y_i$, 
+    $$\bigcup_{i=1}^r (W_{x_o} \times V_{y_i}) = W_{x_o} \times \bigcup_{i=1}^r V_{y_i} = W_{x_o} \times Y$$
+    como quer\'iamos probar. 
+\end{dem}
+\begin{dem}
+    [del Teorema, alternativa] 
+    \begin{enumerate}
+        \item[$\Rightarrow)$] Trivial (incluso en familias arbitrarias). Si $\prod_{i\in I} X_i$ es compacto para cada $j\in I$, consideramos las proyecciones
+        $$\bt \pi_j : \prod_{i \in I} X_i \rar & X_j \et$$
+        son continuas y epiyectivas, y como la imagen de un compacto por un aplicacai\'on continua es compacto, $\Im \pi_j = X_j$ es compacto. 
+        \item[$\Leftarrow)$] Demostraremos el caso en que $I$ es finito, $I = \{1,\ldots, n\}$. Se procede por inducci\'on sobre $n$. 
+        \begin{enumerate}
+            \item Si $n=1$, $\prod_{i=1}^{n}X_i = X_1$ que es compacto.
+            \item Si $n=2$, sean $X,Y$ espacios topol\'ogicos compactos, veamos $X\times Y$ es compacto. Sea $\{U_i\}_{i\in I}$ recubrimiento por abiertos de $X\times Y$. Para cada $x\in X$, $\{x\}\times Y\subset X\times Y = \bigcup_{i\in I} U_i$ y como $\{x\} \times Y \simeq Y$ son homeomorfos, $\{x\} \times Y$ es compacto (lo es $Y$), luego existen $U_{i_1}, \ldots, U_{i_r}$ tal que $\{x\}\times Y \subset U_{i_1}^x \cup \ldots \cup U_{i_r}^x \eqqcolon U_x$ y es uni\'on finita de abiertos del recubrimiento. Aplicando el lema del tubo, existe abierto $x \in W_{x}\subset X$ tal que $W_{x} \times Y \subset U_x$, luego $\{W_x\}_{x\in X}$ es recubirmiento de $X$, finito porque $X$ es compacto, luego existen $\{x_1, \ldots, x_n\}\subset X$ tal que $X = W_{x_1} \cup \cdots \cup W_{x_n}$. As\'i pues
+            $$X\times Y = \left( \bigcup_{i=1}^n W_{x_i} \right) \times Y = \bigcup_{i=1}^n \left( W_{x_i} \times Y \right) \subseteq (=) \bigcup_{i=1}^n U_{x_i} $$
+            y como es $U_{x_i}$ uni\'on finita de abiertos del recubrimiento, se tiene una uni\'on finita de uniones finitas, luego es uni\'on finita de abiertos del recubrimiento, por lo que como recubren $X\times Y$ es un subrrecubrimiento finito de un recubrimiento, asegurando as\'i que $X\times Y$ es compacto.  
+            \item Caso $n$: Hip\'otesis de inducci\'on $\{X_i\}_{i=1}^{n-1}$ compactos $\Rightarrow \prod_{i=1}^{n-1} X_i$ es compacto. Se tiene que 
+            $$\prod_{i=1}^{n} X_i = \prod_{i=1}^{n-1} X_i \times X_n$$
+            como $\prod_{i=1}^{n-1} X_i$ es compacto por hip\'otesis y $X_n$ tambi\'en es compacto, entonces $\prod_{i=1}^{n} X_i$ es compacto por el caso $n=2$. 
+        \end{enumerate}
+    \end{enumerate}
+\end{dem}

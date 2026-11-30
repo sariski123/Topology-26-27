@@ -336,13 +336,12 @@ Sean $\{(X_i, \mc T_{Y_i})\}_{i \in I}$ espacios topol\'ogicos, $X$ un conjunto 
     En efecto, sea $x\in X, \, i \in I, Y_i \in \mc T_{Y_i}, \, X\in f_i^*(Y_i) \in \bigcup f_i^*(\mc T_{Y_i})$, $f_i^*(Y_i) = f_i^{-1}(Y_i)=X$.
 
     La menor topolog\'ia que la contiene es la generada por esa sub-base 
-    $$S\mc B_{\{f_i\}} = \bigcup_{i \in I} f_i^*(\mc T_{Y_i}) = \{ U \subset X : \text{ para alg\'un } i \in I, \, U \in f_i^*(\mc T_{Y_i}) \equiv \text{ existe } V_i \in \mc T_{Y_i} \text{ tal que } f_i^{-1}(V_i) = U\}$$
+    \begin{align*} \mc S\mc B_{\{f_i\}} & = \bigcup_{i \in I} f_i^*(\mc T_{Y_i}) \\ & = \{ U \subset X : \text{ para alg\'un } i \in I, \, U \in f_i^*(\mc T_{Y_i}) \equiv \text{ existe } V_i \in \mc T_{Y_i} \text{ tal que } f_i^{-1}(V_i) = U\} \\ & = \{f_i^{-1}(V_i) : i \in I, \, V_i \in \mc T_{Y_i}\} \end{align*}
 
     Consideremos $\mc B_{\{f_i\}}$ la base generada por $S\mc B_{\{f_i\}}$
     $$\mc B_{\{f_i\}} = \{f_{i_1}^{-1}(V_{i_1}) \cap \cdots \cap f_{i_r}^{-1}(V_{i_r}) \text{ con } i_1, \ldots, i_r \in I, \, V_{i_j} \subset Y_{i_j}\text{ abierto para cada } j \in \{i_1, \ldots, i_r\}\}$$
-
-    La topolog\'ia 
-    $$\mc T_{\{F_i\}} \equiv \left\{ \text{topolog\'ia generada por } \mc B^{\{f_i\}} \right\} = \left\{\bigcup_{\underset{i_1, \ldots, i_r \in I}{r \in \bb N}} f^{-1}_{i_1}(V_{i_1}) \cap \cdots \cap f^{-1}_{i_r}(V_{i_r})\right\}$$
+    que genera la topolog\'ia 
+    $$\mc T_{\{f_i\}} \equiv \left\{ \text{topolog\'ia generada por } \mc B^{\{f_i\}} \right\} = \left\{\bigcup_{\underset{i_1, \ldots, i_r \in I}{r \in \bb N}} f^{-1}_{i_1}(V_{i_1}) \cap \cdots \cap f^{-1}_{i_r}(V_{i_r})\right\}$$
     es la uni\'on arbitraria de intersecciones finitas de antiim\'agenes de abiertos, que ahora s\'i podemos asegurar que sea una toolog\'ia. 
 \end{obs}
 
@@ -360,35 +359,35 @@ como la composici\'on de aplicaciones continuas es continua, aseguramos que $g\c
 
 $\Leftarrow)$ Supongamos que $f_i \circ g$ es continua $\forall i \in I$.
 
-Para comprobar que $g$ es continua, basta comrpobar que $g^{-1}(f_i^{-1}(U_i)) \subset Z$ es abierto para cada $i \in I$ y para cada $V_i \subset Y_i$
+Para comprobar que $g$ es continua, basta comprobar que $g^{-1}(f_i^{-1}(U_i)) \subset Z$ es abierto para cada $i \in I$ y para cada $V_i \subset Y_i$
 $$Z \subset g^{-1}(f_i^{-1}(V_i)) = (\underbrace{f_i \circ g}_{\text{continua}})^{-1}(V_i) $$
 asegurando as\'i que es un abierto en $Z$.
 \end{dem}
-
-\medskip
-
 \begin{prop}
-Sea $X$ un conjunto, $\{ (Y_i, \mc T_{Y_i}) \}_{i \in I}$ una familia de espacios topológicos y $\{f_i \colon X \longrightarrow Y_i\}_{i \in I}$ una familia de aplicaciones. Si $\mc T_X$ es una topología en $X$ que satisface la propiedad universal de la topología inicial, entonces:
+Sea $X$ un conjunto, $\{ (Y_i, \mc T_{Y_i}) \}_{i \in I}$ una familia de espacios topológicos y $\{f_i \colon X \longrightarrow Y_i\}_{i \in I}$ una familia de aplicaciones. Si $\mc T_X$ es una topología en $X$ que satisface la propiedad universal de la topología inicial, entonces
 \[
-    \mc T_X = \mc T_{\{f_i\}}
+    \mc T_X = \mc T_{\{f_i\}}.
 \]
 \end{prop}
 
 \begin{dem}
-Las aplicaciones $f_i \colon (X, \mc T_X) \longrightarrow (Y_i, \mc T_{Y_i})$ son continuas para todo $i \in I$. En efecto, al considerar la aplicación identidad $\operatorname{Id}_X \colon (X, \mc T_X) \longrightarrow (X, \mc T_X)$, se tiene 
+Probamos la igualdad por doble inclusión.
+
+\medskip
+$\mc T_{\{f_i\}} \subseteq \mc T_X$: Veamos que las aplicaciones $f_i \colon (X, \mc T_X) \longrightarrow (Y_i, \mc T_{Y_i})$ son continuas para todo $i \in I$. En efecto, al considerar la aplicación identidad $\operatorname{Id}_X \colon (X, \mc T_X) \longrightarrow (X, \mc T_X)$, se tiene el diagrama
 \[
 \bt (X, \mc T_X) \rar{\operatorname{Id}_X} \arrow[bend right=10mm]{rr}{f_i} & (X, \mc T_X) \rar{f_i} & Y_i \et
 \]
-Dado que $\operatorname{Id}_X$ es continua, la composición $f_i = f_i \circ \operatorname{Id}_X$ es continua. Por la definición de topología inicial (al ser la menos fina que hace continuas a las $f_i$), se deduce que
+Dado que $\operatorname{Id}_X \colon (X, \mc T_X) \longrightarrow (X, \mc T_X)$ es trivialmente continua y $\mc T_X$ satisface la propiedad universal, se sigue que la composición $f_i = f_i \circ \operatorname{Id}_X \colon (X, \mc T_X) \longrightarrow (Y_i, \mc T_{Y_i})$ es continua para todo $i \in I$. Por la definición de topología inicial (al ser la menos fina en $X$ que hace continuas a todas las $f_i$), se deduce que
 \[
     \mc T_{\{f_i\}} \subseteq \mc T_X.
 \]
 
-Recíprocamente, por la propiedad universal de la topología inicial $\mc T_{\{f_i\}}$, la aplicación identidad $\operatorname{Id}_X \colon (X, \mc T_X) \longrightarrow (X, \mc T_{\{f_i\}})$ es continua si y solo si lo es la composición
+$\mc T_X \subseteq \mc T_{\{f_i\}}$: Recíprocamente, consideramos la aplicación identidad $\operatorname{Id}_X \colon (X, \mc T_{\{f_i\}}) \longrightarrow (X, \mc T_X)$. Por la propiedad universal que satisface $\mc T_X$, esta aplicación es continua si y solo si lo es la composición $f_i = f_i \circ \operatorname{Id}_X$ para todo $i \in I$:
 \[
-\bt (X, \mc T_X) \rar{\operatorname{Id}_X} \arrow[bend right=10mm]{rr}{f_i} & (X, \mc T_X) \rar{f_i} & Y_i \et
+\bt (X, \mc T_{\{f_i\}}) \rar{\operatorname{Id}_X} \arrow[bend right=10mm]{rr}{f_i} & (X, \mc T_X) \rar{f_i} & Y_i \et
 \]
-Como las aplicaciones $f_i$ son continuas por hipótesis sobre $\mc T_X$, se deduce que $\operatorname{Id}_X \colon (X, \mc T_X) \longrightarrow (X, \mc T_{\{f_i\}})$ es continua. Por tanto
+Como las aplicaciones $f_i \colon (X, \mc T_{\{f_i\}}) \longrightarrow (Y_i, \mc T_{Y_i})$ son continuas por la propia definición de la topología inicial $\mc T_{\{f_i\}}$, se deduce que $\operatorname{Id}_X \colon (X, \mc T_{\{f_i\}}) \longrightarrow (X, \mc T_X)$ es continua. En consecuencia, para todo abierto $U \in \mc T_X$ se tiene que $\operatorname{Id}_X^{-1}(U) = U \in \mc T_{\{f_i\}}$, por lo que
 \[
     \mc T_X \subseteq \mc T_{\{f_i\}}.
 \]

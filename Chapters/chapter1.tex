@@ -611,7 +611,7 @@ Un subconjunto \(\mc S \mc B\subseteq \mathcal{P}(X)\) es una \textbf{subbase} d
 
 La base generada por \(\mc S \mc B\) es la familia de todas las intersecciones finitas:
 \[
-    \mc \mc S \mc B\subset \mathcal{B}_{\mc S \mc B} = \{B\subset X \, / \, B=S_1 \cap \ldots \cap S_n \mid S_j \in \mc S \mc B, \; n \in \mathbb{N}\} \text{},
+    \mc S \mc B\subset \mathcal{B}_{\mc S \mc B} = \{B\subset X \, / \, B=S_1 \cap \ldots \cap S_n \mid S_j \in \mc S \mc B, \; n \in \mathbb{N}\} \text{},
 \]
 base de una topolog\'ia y la topología generada por \(\mc S \mc B\) es:
 \[
@@ -640,8 +640,8 @@ Sea $(X,\mc C)$ espacio topol\'ogico por cerrados. \begin{defi}
 \begin{prop}
 Si $X$ es conjunto, $\mc B \subset \mc P(X)$, $\mc B$ es una base por cerrados si y solo si
 \begin{enumerate}
-    \item $\forall\, x\in X$, existe $b\in \mc B$ tal que $x\nin B$.
-    \item $\forall \, B_1,B_2 \in \mc B$ y para todo $x \in B_1\cup B_2$, existe $B_x \in \mc B$ tal que $x \nin B_x \supseteq B_1 \cup B_2$.
+    \item $\forall\, x\in X$, existe $B \in \mc B$ tal que $x\nin B$.
+    \item $\forall \, B_1,B_2 \in \mc B$ y para todo $x \nin B_1 \cup B_2$, existe $B_x \in \mc B$ tal que $x \nin B_x \supseteq B_1 \cup B_2$.
 \end{enumerate}
 \end{prop}
 \begin{defi}
@@ -669,10 +669,10 @@ Se cumple que $Y \subseteq \overline{Y}$.
     \overline{Y} = \{x \in X \mid \text{ para todo abierto } U_x \ni x \text{ se verifica que } U_x \cap Y \ne \emptyset\}.
 \]
 \end{prop}
-\begin{dem}
+\begin{dem} \,
 \begin{itemize}
     \item[($\subseteq$)] Sea $x \in \overline{Y}$ y sea $U_x$ un abierto con $x \in U_x$. Supongamos que $U_x \cap Y = \emptyset$. Entonces $Y \subseteq X \setminus U_x$. Como $X \setminus U_x$ es cerrado, por definición de cierre $\displaystyle \overline{Y} = \bigcap_{\substack{C' cualquiera \\ C' \supset Y}} C ' \subseteq C' \Rightarrow x \in X \setminus U_x$, contradiciendo que $x \in U_x$. Por tanto, $U_x \cap Y \ne \emptyset$.
-    \item[($\supseteq$)] Veamos que $x\in \overline Y = \bigcap C \iff x\in C \, / \, \forall C \supset Y$. Sea $C$ cerrado, $C\supset Y$ y supongamos que $x\nin C \Rightarrow x \in X-C = U$ abierto. Como $Y\subset C$, $X-C \cap Y=\emptyset$. Por definci\'on del cierre, $U\cap Y = \emptyset$ llegando a contradicci\'on, al suponer que $x\nin C$.
+    \item[($\supseteq$)] Veamos que $\displaystyle x\in \overline Y = \bigcap C \iff x\in C \, / \, \forall C \supset Y$. Sea $C$ cerrado, $C\supset Y$ y supongamos que $x\nin C \Rightarrow x \in X-C = U$ abierto. Como $Y\subset C$, $X-C \cap Y=\emptyset$. Por definci\'on del cierre, $U\cap Y = \emptyset$ llegando a contradicci\'on, al suponer que $x\nin C$.
 \end{itemize}
 \end{dem}
 \begin{defi}
@@ -773,8 +773,7 @@ Sean $X$ un espacio topológico e $Y \subseteq X$. Se verifican:
     \item[\textbf{XI.}] $Y^\circ \subseteq (\overline{Y})^\circ$ (en general no se da la igualdad).
 \end{enumerate}
 \end{propi}
-
-\begin{dem}
+\begin{dem} \,
 \begin{itemize}
     \item[\textbf{I.}] $Y^\circ \cap \operatorname{Fr}(Y) = Y^\circ \cap (\overline{Y} \cap \overline{X \setminus Y}) = Y^\circ \cap \overline{X \setminus Y} = \emptyset$, pues si $y \in Y^\circ$, existe un abierto $U_y \subseteq Y$, con lo cual $U_y \cap (X \setminus Y) = \emptyset$, lo que implica $y \notin \overline{X \setminus Y}$.
     \item[\textbf{II.}] $\operatorname{Ext}(Y) \cap \operatorname{Fr}(Y) = (X \setminus Y)^\circ \cap \operatorname{Fr}(X \setminus Y) = \emptyset$ aplicando la propiedad I a $X \setminus Y$.
@@ -791,31 +790,28 @@ Sean $X$ un espacio topológico e $Y \subseteq X$. Se verifican:
 \end{dem}
 
 \section{Subconjuntos densos y clausura relativa}
-
 \begin{defi}
 Sea $X$ un espacio topológico e $Y \subseteq X$. Se dice que $Y$ es \textbf{denso} en $X$ si su cierre es el espacio total:
 \[
     \overline{Y} = X.
 \]
 \end{defi}
-
 \begin{prop}
 Un subconjunto $Y \subseteq X$ es denso $\iff$ todo abierto no vacío $U \subseteq X$ corta a $Y$ ($U \cap Y \ne \emptyset$).
 \end{prop}
+\begin{dem}\, 
+    \begin{itemize}
+        \item[($\Rightarrow$)] Sea $U \ne \emptyset$ abierto en $X$. Sea $x \in U$. Como $X = \overline{Y}$, $x \in \overline{Y}$, por lo que todo entorno abierto de $x$ corta a $Y$; en particular, $U \cap Y \ne \emptyset$.
 
-\begin{dem}
-($\Rightarrow$) Sea $U \ne \emptyset$ abierto en $X$. Sea $x \in U$. Como $X = \overline{Y}$, $x \in \overline{Y}$, por lo que todo entorno abierto de $x$ corta a $Y$; en particular, $U \cap Y \ne \emptyset$.
-
-($\Leftarrow$) Sea $x \in X$. Todo abierto $U \ni x$ es no vacío, luego corta a $Y$, de donde $x \in \overline{Y}$. Por tanto, $X \subseteq \overline{Y} \Rightarrow \overline{Y} = X$.
+        \item[($\Leftarrow$)] Sea $x \in X$. Todo abierto $U \ni x$ es no vacío, luego corta a $Y$, de donde $x \in \overline{Y}$. Por tanto, $X \subseteq \overline{Y} \Rightarrow \overline{Y} = X$.
+    \end{itemize}
 \end{dem}
-
 \begin{prop}
 Sea $Y \subseteq X$ un subespacio topológico y sea $Z \subseteq Y$. Denotemos por $\overline{Z}^X$ la clausura de $Z$ en $X$. Entonces $Z$ es cerrado en $Y$ si y solo si:
 \[
     Z = \overline{Z}^X \cap Y.
 \]
 \end{prop}
-
 \begin{dem}
 Si $Z$ es cerrado en $Y$, existe un cerrado $C \subseteq X$ tal que $Z = C \cap Y$. Como $Z \subseteq C$ y $C$ es cerrado en $X$, $\overline{Z}^X \subseteq C$. Por ende, $Z \subseteq \overline{Z}^X \cap Y \subseteq C \cap Y = Z$, de modo que $Z = \overline{Z}^X \cap Y$. El recíproco es inmediato, ya que $\overline{Z}^X$ es cerrado en $X$.
 \end{dem}
