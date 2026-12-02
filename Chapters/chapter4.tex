@@ -124,7 +124,21 @@ Por la proposici\'on anterior la imagen continua de un compacto es compacta. Si 
 \begin{prop}
     Todo intervalo cerrado $[a,b] \subset \bb R$ es compacto.
 \end{prop}
-\begin{dem}[Ejercicio]
+\begin{dem}[Ejercicio]\color{blue}
+    Lo demostraremos por reducción al absurdo. Supongamos que $[a,b]$ no es compacto, y sea $\{U_i\}$ un recubrimiento abierto de $[a,b]$ con abiertos de $\bb R$ que no admite ningún subrecubrimiento finito.
+
+Si dividimos el intervalo $I = [a,b]$ por su punto medio, de los dos intervalos que resultan, $\left[a, \frac{a+b}{2}\right]$ y $\left[\frac{a+b}{2}, b\right]$, es claro que al menos uno, al que llamaremos $I_1$, no puede ser recubierto con un número finito de abiertos $U_i$, ya que si ambos se pudieran recubrir con un número finito de $U_i$, también se podría recubrir la unión.
+
+Repitiendo la construcción con $I_1$ y así sucesivamente, se obtiene una sucesión de intervalos encajados $\{I_n\}$, cada uno de longitud mitad que el anterior (con lo que $\operatorname{long}(I_n) = \frac{b-a}{2^n}$) y tal que ninguno de ellos es recubrible por un número finito de abiertos $U_i$.
+
+ Por el lema de Cantor existe un único $x \in \bigcap\limits_{n \in \bb N} I_n$, y si escribimos $I_n = [a_n, b_n]$, se verifica $\lim(a_n) = x = \lim(b_n)$.
+
+Como $\{U_i\}$ es un recubrimiento de $I$, existe algún $j$ tal que $x \in U_j$, y por ser $U_j$ abierto existe $r > 0$ tal que $B(x,r) \subseteq U_j$; ahora bien, por definición de límite, existe un $n_0 \in \bb N$ tal que $|a_n - x| < r$ y $|b_n - x| < r$ si $n \ge n_0$, luego si $n \ge n_0$, $I_n \subseteq B(x,r) \subseteq U_j$, lo que contradice la elección de los $I_n$.
+
+Por tanto $[a,b]$ es compacto.
+\end{dem}
+
+\begin{dem}[Ejercicio, alternativa] \color{blue}
 Basta probar que todo recubrimiento $\{U_i\}_{i \in I}$ de $[a,b]$ por abiertos de $\bb R$ admite un subrecubrimiento finito. Definimos
 \[
     A \coloneqq \big\{ x \in [a,b] \mid [a,x] \text{ admite un subrecubrimiento finito de } \{U_i\}_{i \in I} \big\}.
@@ -140,11 +154,13 @@ por lo que $c \in A$.
 Adem\'as, necesariamente $c = b$: si fuese $c < b$, tomando $y \in (c, \min\{b, c + \varepsilon\})$ se cumplir\'ia $[c,y] \subseteq U_{i_0}$, luego $[a,y] = [a,c] \cup [c,y] \subseteq U_{i_1} \cup \cdots \cup U_{i_k} \cup U_{i_0}$ y $y \in A$, contradiciendo que $c = \sup A$. Por tanto, $b = c \in A$ y $[a,b]$ es compacto.
 \end{dem}
 \begin{cor}
-En $\bb R$, un subespacio es compacto $\iff$ es cerrado y acotado, con la m\'etrica usual de $\bb R$, $(\bb R, \mc T_d)$. Acotado es un concepto m\'etrico, mientras compacto y cerrado son topol\'ogicos. Es importante saber con qu\'e m\'etrica es acotado.  
+En $\bb R$, un subespacio es compacto $\iff$ es cerrado y acotado, con la m\'etrica usual de $\bb R$, $(\bb R, \mc T_d)$. 
+
+\textit{Observaci\'on.} Acotado es un concepto m\'etrico, mientras compacto y cerrado son topol\'ogicos. Es importante saber con qu\'e m\'etrica es acotado.  
 \end{cor}
 \begin{dem} \, 
     \begin{itemize}
-        \item[$\Rightarrow)$] Un compacto en un $T_2$ es cerrado, luego por ser $\bb R$ separado, todo subespacio $Y$ compacto es cerrado. Adem\'as, como $ \displaystyle Y \subset \bb R = \bigcup_{n\in \bb N} (-n,n)$, por ser $Y$ compacto existen $n_1, \ldots, n_r \in \bb N$ tales que $\displaystyle Y \subset \bigcup_{i=1}^r (-n_i,n_i) = (-m,m)$ siendo $m=\max\{n_1, \ldots, n_r\} \Rightarrow Y$ es acotado.
+        \item[$\Rightarrow)$] Un compacto en un separado es cerrado, luego por ser $\bb R$ separado, todo subespacio $Y$ compacto es cerrado. Adem\'as, como $ \displaystyle Y \subset \bb R = \bigcup_{n\in \bb N} (-n,n)$, por ser $Y$ compacto existen $n_1, \ldots, n_r \in \bb N$ tales que $\displaystyle Y \subset \bigcup_{i=1}^r (-n_i,n_i) = (-m,m)$ siendo $m=\max\{n_1, \ldots, n_r\} \Rightarrow Y$ es acotado.
         \item[$\Leftarrow)$] Sea $Y \subset \bb R$ cerrado acotado. Por ser acotado existen $a,b\in \bb R$ tales que $Y \subset [a,b]$, pero $[a,b]$ es compacto por la proposici\'on anterior, y como $Y$ es cerrado en $\bb R$, entonces es cerrado en $[a,b]$ y cerrado de compacto $\Rightarrow Y$ es compacto.  
     \end{itemize}
 \end{dem}
@@ -250,7 +266,7 @@ En $\bb R$, un subespacio es compacto $\iff$ es cerrado y acotado, con la m\'etr
     como quer\'iamos probar. 
 \end{dem}
 \begin{dem}
-    [del teorema, alternativa] \, 
+    [del teorema, alternativa y completa] \, 
     \begin{enumerate} 
         \item[$\Rightarrow)$] Trivial (incluso en familias arbitrarias). Si $\displaystyle \prod_{i\in I} X_i$ es compacto, para cada $j\in I$ consideramos las proyecciones
         $$\bt \pi_j : \displaystyle \prod_{i \in I} X_i \rar & X_j \et$$
@@ -340,14 +356,15 @@ Sin embargo, no existe ning\'un abierto $W \subset \bb R$ con $0 \in W$ tal que 
         \item[$\Leftarrow)$] Sea $Y \subset \bb R^n$ cerrado acotado. Por ser acotado existen $\{a_i, b_i\}_{i=1}^r$ tal que $Y \subset [a_1,b_1] \times \cdots \times [a_n,b_n]\subset \bb R^n$, donde cada $[a_i,b_i]\subset \bb R$ es compacto, y por el teorema de Tychonoff, $[a_1,b_1] \times \cdots \times [a_n,b_n]$ es compacto, as\'i $Y$ es cerrado de un compacto, luego $Y$ es compacto.
     \end{itemize}
 \end{dem}
+\section{Compacidad por cerrados}
 \begin{defi}
-    Sea $X$ espacio topol\'ogico, $\{A_i\}_{i\in I}$ una familia de subconjuntos de $X$. Se dice que la familia $\{A_i\}_{i\in I}$ tiene la propiedad de las intersecciones finitas (p.i.f.) si para cualquier familia finita $i_1, \ldots, i_r \subset I$ se verifica que $\displaystyle \bigcap_{j=1}^r A_{i_j} \neq \emptyset$.
+    Sea $X$ espacio topol\'ogico, $\{A_i\}_{i\in I}$ una familia de subconjuntos de $X$. Se dice que la familia $\{A_i\}_{i\in I}$ tiene la \textbf{propiedad de las intersecciones finitas (p.i.f.)} si para cualquier familia finita $i_1, \ldots, i_r \subset I$ se verifica que $\displaystyle \bigcap_{j=1}^r A_{i_j} \neq \emptyset$.
 \end{defi}
 \begin{ejem}
     Consideremos la familia $\left\{ \left(0,\frac{1}{n}\right] \subset \bb R \right\}_{n \in \bb N}$, que tiene la propiedad de las intersecciones finitas, ya que para cualquier $n_1, \ldots, n_r \in \bb N$ se verifica que $\displaystyle \bigcap_{j=1}^r \left(0,\frac{1}{n_j}\right] = \left(0,\frac{1}{\max\{n_1, \ldots, n_r\}}\right] \neq \emptyset$. Sin embargo, $\displaystyle \bigcap_{n\in \bb N} \left(0,\frac{1}{n}\right] = \emptyset$, por lo que la familia no tiene la propiedad de las intersecciones infinitas.
 \end{ejem}
 \begin{prop}
-    Un espacio topol\'ogico es compacto $\iff$ para toda familia $\{C_i\}_{i \in I}$ con la p.i.f. se verifica $\bigcap_{i \in I} C_i \neq \emptyset$.
+    Un espacio topol\'ogico es compacto $\iff$ para toda familia de cerrados $\{C_i\}_{i \in I}$ con la p.i.f. se verifica $\bigcap_{i \in I} C_i \neq \emptyset$.
 \end{prop}
 \begin{dem} \, 
     \begin{itemize}
@@ -359,11 +376,12 @@ Sin embargo, no existe ning\'un abierto $W \subset \bb R$ con $0 \in W$ tal que 
         \item[$\Leftarrow)$] Ejercicio.
     \end{itemize}
 \end{dem}
-\begin{cor}]
+\begin{cor}
     Si $X$ es compacto, para toda familia descendente de cerrados $\{C_n\}_{n\in \bb N}$, es decir, con 
     $$C_1 \supset C_2 \supset \cdots \supset C_n \supset \cdots$$
-    se verifica que $\bigcap_{n \in \bb N} C_n\neq \emptyset$. 
-    \textit{Nota:} Se usa para la demostraci\'on del Teorema de Bolzano.
+    se verifica que $\bigcap_{n \in \bb N} C_n\neq \emptyset$.
+
+    \noindent \textit{Nota.} Se usa para la demostraci\'on del Teorema de Bolzano.
 \end{cor}
 \begin{dem}
     Como la familia $\{C_n\}$ tiene la p.i.f. entonces por ser $X$ compacto, $\bigcap_{n \in \bb N} C_n \neq \emptyset$. 
@@ -389,8 +407,7 @@ Sin embargo, no existe ning\'un abierto $W \subset \bb R$ con $0 \in W$ tal que 
     Sea $x_n \in V_{n-1} = U_n$ abierto, aplicando el lema, existe un abierto $V_n \subset U_n=V_{n-1}$ con $x_n \nin \overline{V_n}$.
 
     Tenemos as\'i una familia de abiertos que es una cadena descendente 
-    $$V_1 \supset V_2 \supset \cdots V_n \supset \cdots $$
-    $$ \overline V_1 \supset \overline V_2 \supset \cdots \overline V_n \supset \cdots $$
+    $$V_1 \supset V_2 \supset \cdots \supset V_n \supset \cdots \quad \Rightarrow \quad \overline V_1 \supset \overline V_2 \supset \cdots \supset \overline V_n \supset \cdots $$
     es una cadena descendente de cerrados de $X$, que es compacto, luego por el corolario anterior, $\bigcap_{n\in \bb N} \overline V_n \neq \emptyset$. 
     
     Sea $x\in \bigcap_{n\in \bb N} \overline V_n$, si $x = x_m$ para alg\'un $m$ $\iff x\in \Im f$, entonces $x =x_m \in \overline V_m$ (por estar en la intersecci\'on, est\'a en todos). Llegando a contradicci\'on pues $x_m \nin \overline V_m$. Por tanto, $x\nin \Im f$. 
@@ -400,7 +417,7 @@ Sin embargo, no existe ning\'un abierto $W \subset \bb R$ con $0 \in W$ tal que 
 \end{cor}
 \section{Espacios localmente compactos}
 \begin{defi}
-    Un espacio topol\'ogico $X$ es localmente compacto si para cualquier punto $x\in X$ existe \underline{un} entorno compacto, es decir, existe un abierto $V \subset X$ con $x\in V \subset \overline{V}$ tal que $\overline V$ es compacto.
+    Un espacio topol\'ogico $X$ es \textbf{localmente compacto} si para cualquier punto $x\in X$ existe \underline{un} entorno compacto, es decir, existe un abierto $V \subset X$ con $x\in V \subset \overline{V}$ tal que $\overline V$ es compacto.
 
     Tambi\'en podemos decir que $x\in C^{\circ} \subset C$ con $C$ compacto. 
 

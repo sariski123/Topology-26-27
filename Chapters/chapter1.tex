@@ -210,7 +210,7 @@ Dada una aplicación $f \colon X \to Y$ y subconjuntos $A \subseteq X$, $B \subs
 \begin{itemize}
     \item \textbf{Imagen directa:}
     $$
-        f(A) = \{y \in Y \mid \exists x \in A \text{ tal que } f(x) = y\} \subseteq Y \text{}.
+        f(A) = \{y \in Y \mid \exists \, x \in A \text{ tal que } f(x) = y\} \subseteq Y \text{}.
     $$
     \item \textbf{Imagen recíproca (anti-imagen):}
     $$
@@ -823,7 +823,7 @@ Si $Z$ es cerrado en $Y$, existe un cerrado $C \subseteq X$ tal que $Z = C \cap 
     \begin{itemize}
         \item $Y^{\circ} = (1, \infty)$. Por reducción al absurdo. Sea $b \in Y \subset (-\infty, a], b+(a-b)+2000 \in Y$ pero $b+(a-b)+2000 \nin (-\infty, a]$. 
         \item $X-Y = (-\infty, 0) \cup (0,1)$.
-        \item $\overline{Y} = \bb R$. \textcolor{red}{TERMINAR DE CALCULAR EL RESTO}. 
+        \item $\overline{Y} = \bb R$. \textcolor{red}{Ejercicio. Calcular el resto.} 
     \end{itemize}
 \end{ejem}
 
@@ -963,16 +963,16 @@ Sea \(X\) un conjunto y sea \(\{\mathcal{E}'(x)\}_{x \in X}\) una familia de sub
             
             \item Sea \(\{U_i\}_{i \in I} \subseteq \mc T_{\mathcal{E}'} \stackrel{?}{\Rightarrow} \displaystyle \bigcup_{i \in I} U_i \in \mc T_{\mathcal{E}'}\).
             
-            Sea \(x \in \displaystyle  \bigcup_{i \in I} U_i \Rightarrow \exists i_0 \in I\) tal que \(x \in U_{i_0} \in \mc T_{\mathcal{E}'} \Rightarrow U_{i_0} \in \mathcal{E}'(x)\).
+            Sea \(x \in \displaystyle  \bigcup_{i \in I} U_i \Rightarrow \exists \, i_0 \in I\) tal que \(x \in U_{i_0} \in \mc T_{\mathcal{E}'} \Rightarrow U_{i_0} \in \mathcal{E}'(x)\).
             
             Como \(x \in U_{i_0} \subseteq \displaystyle  \bigcup_{i \in I} U_i \underset{(3)}{\Rightarrow} \displaystyle  \bigcup_{i \in I} U_i \in \mathcal{E}'(x) \Rightarrow \bigcup_{i \in I} U_i \in \mc T_{\mathcal{E}'}\).
         \end{enumerate}
    
     Probamos ahora la igualdad. Para cada \(x \in X\), \(\mathcal{E}_{\mc T_{\mathcal{E}'}}(x) = \mathcal{E}'(x) \quad (\subseteq \text{ y } \supseteq)\):
     \begin{itemize}
-        \item[\(\underline{\subseteq)}\)] Sea \(V \in \mathcal{E}_{\mc T_{\mathcal{E}'}}(x)\), es decir, \(V\) es entorno del punto \(x\) por la topología \(\mc T_{\mathcal{E}'} \Rightarrow \text{ existe } U \in \mc T_{\mathcal{E}'}\) tal que \(x \in \underbrace{U \subseteq V}_{U \in \mathcal{E}'(x)} \underset{(3)}{\Rightarrow} V \in \mathcal{E}'(x)\).
+        \item[\(\subseteq)\)] Sea \(V \in \mathcal{E}_{\mc T_{\mathcal{E}'}}(x)\), es decir, \(V\) es entorno del punto \(x\) por la topología \(\mc T_{\mathcal{E}'} \Rightarrow \text{ existe } U \in \mc T_{\mathcal{E}'}\) tal que \(x \in \underbrace{U \subseteq V}_{U \in \mathcal{E}'(x)} \underset{(3)}{\Rightarrow} V \in \mathcal{E}'(x)\).
         
-        \item[\(\underline{\supseteq)}\)] Sea \(V' \in \mathcal{E}'(x)\). Queremos demostrar que \(V'\) es entorno del punto \(x\) por la topología \(\mc T_{\mathcal{E}'}\), es decir, que existe un abierto \(U \in \mc T_{\mathcal{E}'}\) tal que \(x \in U \subseteq V'\).
+        \item[$\supseteq$)] Sea \(V' \in \mathcal{E}'(x)\). Queremos demostrar que \(V'\) es entorno del punto \(x\) por la topología \(\mc T_{\mathcal{E}'}\), es decir, que existe un abierto \(U \in \mc T_{\mathcal{E}'}\) tal que \(x \in U \subseteq V'\).
         
         Sea \(U \coloneqq \{ y \in X : V' \in \mathcal{E}'(y) \} \ni x\).
         
