@@ -899,3 +899,121 @@ Sea $U$ un abierto de un espacio $X$. Demuéstrese:
     \item[d)] Hay una correspondencia biunívoca entre las componentes irreducibles de $U$ y las componentes de $X$ que cortan a $U$.
 \end{enumerate}
 \end{ejer}
+\section*{Capítulo VI. Espacios compactos}
+
+\begin{ejer}[155]
+Probar que la compacidad es una propiedad absoluta, en el sentido de que para ver si $Y \subseteq (X, \tau)$ es compacto basta con estudiar los recubrimientos de $Y$ por abiertos de $(X, \tau)$.
+\end{ejer}
+
+\begin{ejer}[156]
+Demuestra que el subconjunto de $(\mathbb{R}, \mathcal{T}_u)$ formado por una sucesión convergente y su límite es compacto. Analiza la situación en un espacio topológico cualquiera $(X, \mathcal{T})$ cuando la sucesión tenga más de un límite.
+\end{ejer}
+
+\begin{ejer}[157]
+Si un espacio topológico $(X, \mathcal{T})$ es compacto, ¿lo es necesariamente con una topología $\mathcal{T}'$ menos fina, $\mathcal{T}' \le \mathcal{T}$? ¿Y con una más fina, $\mathcal{T} \le \mathcal{T}''$? ¿Qué se puede decir en ambos casos de $(X, \mathcal{T}')$ y de $(X, \mathcal{T}'')$ sabiendo que $(X, \mathcal{T})$ no es compacto?
+\end{ejer}
+
+\begin{ejer}[158]
+Probar que todo subconjunto finito de un espacio topológico es compacto.
+\end{ejer}
+
+\begin{ejer}[159]
+Sea $X$ un espacio discreto. Probar que $X$ es compacto si y sólo si $X$ es finito.
+\end{ejer}
+
+\begin{ejer}[160]
+Sea $(X, \tau)$ compacto. Probar que:
+\begin{enumerate}
+    \item[a)] Pueden existir subconjuntos infinitos discretos.
+    \item[b)] No existen cerrados infinitos discretos.
+\end{enumerate}
+\end{ejer}
+
+\begin{ejer}[161]
+Prueba que el intervalo abierto $(0, 1)$ con la topología usual no es compacto.
+\end{ejer}
+
+\begin{ejer}[162]
+Demuestra que $X$ es compacto si y sólo si para toda familia de cerrados $\{C_i\}_{i \in I}$ tal que $\bigcap_{i \in I} C_i = \emptyset$, entonces existe una colección finita $C_{i_1}, \dots, C_{i_n}$ tales que $\bigcap_{j=1}^n C_{i_j} = \emptyset$.
+\end{ejer}
+
+\begin{ejer}[163]
+Demostrar que en la definición de compacidad, los recubrimientos por abiertos se pueden reemplazar por recubrimientos por abiertos de una base.
+\end{ejer}
+
+\begin{ejer}[164]
+Demuestra que la unión finita de subespacios compactos es compacta. Si el espacio ambiente es separado, ¿la intersección arbitraria de subespacios compactos es compacta?
+\end{ejer}
+
+\begin{ejer}[165]
+Dar un ejemplo de un espacio topológico en el que todo subespacio sea compacto, pero que ninguno sea cerrado, excepto el vacío y el total.
+\end{ejer}
+
+\begin{ejer}[166]
+Sea $X$ un espacio topológico compacto y $A \subset X$ un subconjunto infinito. Entonces $A' \neq \emptyset$.
+\end{ejer}
+
+\begin{ejer}[167]
+Sea $X$ un espacio topológico Hausdorff y $K \subseteq X$ un subconjunto compacto. Probar que $K'$ también es compacto.
+\end{ejer}
+
+\begin{ejer}[168]
+Estudiar la compacidad y la compacidad local de $\mathbb{Q}$.
+\end{ejer}
+
+\begin{ejer}[169]
+Estudiar la compacidad y compacidad local de $X$ con la topología cofinita, siendo $X$ infinito.
+\end{ejer}
+
+\begin{ejer}[170]
+Estudiar la compacidad y compacidad local de la recta de Sorgenfrey.
+\end{ejer}
+
+\begin{ejer}[171]
+Dado un espacio métrico $(X, d)$ y $A \subset X$ un subconjunto, diremos que $A$ es totalmente acotado si para cada $r > 0$ existe un número finito de puntos $\{x_1, \dots, x_n\} \subset A$ tales que $A \subseteq B(x_1, r) \cup \dots \cup B(x_n, r)$. Demostrar:
+\begin{enumerate}
+    \item[a)] Si $A$ es compacto por sucesiones, entonces $A$ es totalmente acotado.
+    \item[b)] Si $A$ es compacto, entonces $A$ es totalmente acotado.
+    \item[c)] Si $A$ es totalmente acotado, $A$ es acotado.
+    \item[d)] El intervalo $(0, 1) \subset \mathbb{R}$ con la distancia usual es totalmente acotado.
+\end{enumerate}
+\end{ejer}
+
+\begin{ejer}[172]
+Dado un espacio métrico $(X, d)$, se dice que un subconjunto $M \subset X$ es relativamente compacto si su cierre $\overline{M}$ es compacto. Probar:
+\begin{enumerate}
+    \item[a)] Todo conjunto compacto es relativamente compacto. Busque un ejemplo en $\mathbb{R}$ con la topología usual que muestre que el recíproco no es cierto en general.
+    \item[b)] Todo conjunto relativamente compacto y cerrado es compacto.
+    \item[c)] Todo conjunto relativamente compacto es acotado.
+    \item[d)] Todo conjunto relativamente compacto es totalmente acotado. ¿Es cierto el recíproco?
+    \item[e)] Todo subconjunto de un conjunto relativamente compacto es relativamente compacto. Deducir que todo subconjunto de un conjunto compacto es relativamente compacto.
+\end{enumerate}
+\end{ejer}
+
+\begin{ejer}[173]
+Sea $K$ un conjunto compacto en un espacio métrico $(X, d)$ y $C \subset X$ un cerrado tal que $K \cap C = \emptyset$. Demuestra que $d(K, C) > 0$.
+\end{ejer}
+
+\begin{ejer}[174]
+Demuestra el Teorema de Bolzano-Weierstrass: En $\mathbb{R}$, toda sucesión acotada posee una subsucesión convergente.
+\end{ejer}
+
+\begin{ejer}[175]
+Demuéstrese que toda aplicación continua epiyectiva entre espacios compactos $T_2$ es un paso al cociente.
+\end{ejer}
+
+\begin{ejer}[176]
+Sea $X$ un espacio compacto e $Y$ un espacio $T_2$.
+\begin{enumerate}
+    \item[a)] Demuestra que si $f \colon X \to Y$ es una aplicación continua entonces es cerrada.
+    \item[b)] Demuestra que toda aplicación $f \colon X \to Y$ continua y biyectiva es un homeomorfismo.
+\end{enumerate}
+\end{ejer}
+
+\begin{ejer}[177]
+Pruébese que en un espacio localmente conexo y compacto el número de componentes conexas es finito.
+\end{ejer}
+
+\begin{ejer}[178]
+Demuéstrese el Teorema de Weierstrass: Sea $K \subset X$ un subconjunto compacto de un espacio topológico. Entonces toda función continua $f \colon X \to \mathbb{R}$ tiene un máximo y un mínimo en $K$.
+\end{ejer}

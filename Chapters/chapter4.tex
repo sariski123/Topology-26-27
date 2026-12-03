@@ -257,7 +257,7 @@ En $\bb R$, un subespacio es compacto $\iff$ es cerrado y acotado, con la m\'etr
     Entonces se verifica que existe un abierto $W_{x_o}\subset X$ con $x_o \in W_{x_o}$ tal que $W_{x_o} \times Y \subset U$. 
 \end{lem}
 \begin{dem}
-    [del lema] Se verifica que $\{x_o \}\times Y \simeq Y$ son homeomorfos, de forma que $\{x_o \}\times Y\subset X \times Y$ es compacto. Adem\'as, para cada $y\in Y$, $(x_o, y) \in \{x_o\}\times Y\subset U$. Como tenemos una base de abiertos, las cajas, entonces existe un abierto b\'asico $W_{x_o}^y \times V_y$ con $x_o \in W_{x_o}^y\subset X$ abierto e $y \in V_y \subset Y$ abierto, tal que $W_{x_o}^y \times V_y \subset U$. Entonces $Y = \bigcup_{y\in Y} V_y$ es recubrimiento de $Y$, por lo que como $Y$ es compacto, existen $\{y_1, \ldots, y_r\} \subset Y$ tal que $Y = \bigcup_{i=1}^r V_{y_i}$, que tienen sus correspondientes $W_{x_o}^{y_i}$, de forma que definiendo
+    [del lema] Se verifica que $\{x_o \}\times Y \simeq Y$ son homeomorfos, de forma que como $Y$ es compacto por hip\'otesis, $\{x_o \}\times Y\subset X \times Y$ es compacto. Adem\'as, para cada $y\in Y$, $(x_o, y) \in \{x_o\}\times Y\subset U$. Como tenemos una base de abiertos, las cajas, entonces existe un abierto b\'asico $W_{x_o}^y \times V_y$ con $x_o \in W_{x_o}^y\subset X$ abierto e $y \in V_y \subset Y$ abierto, tal que $W_{x_o}^y \times V_y \subset U$. Entonces $Y = \bigcup_{y\in Y} V_y$ es recubrimiento de $Y$, por lo que como $Y$ es compacto, existen $\{y_1, \ldots, y_r\} \subset Y$ tal que $Y = \bigcup_{i=1}^r V_{y_i}$, que tienen sus correspondientes $W_{x_o}^{y_i}$, de forma que definiendo
     $$W_{x_o} \coloneqq W_{x_o}^{y_1} \cap  \cdots \cap  W_{x_o}^{y_r}$$
     que es abierto por ser intersecci\'on finita de abiertos, y como $x_o \in W_{x_o}^{y_i} \Rightarrow x_o \in W_{x_o}$. Veamos que $W_{x_o}\times Y \subset U$. Para ello, observemos que para cada $i=1, \ldots, r$, 
     $$W_{x_o}\times V_{y_i} \subset W_{x_o}^{y_i} \times V_{y_i}\subset U \Rightarrow \bigcup_{i=1}^r (W_{x_o} \times V_{y_i}) \subset U$$
@@ -282,7 +282,16 @@ En $\bb R$, un subespacio es compacto $\iff$ es cerrado y acotado, con la m\'etr
             como $\displaystyle \prod_{i=1}^{n-1} X_i$ es compacto por hip\'otesis y $X_n$ tambi\'en es compacto, entonces $\displaystyle\prod_{i=1}^{n} X_i$ es compacto por el caso $n=2$. 
         \end{enumerate}
     \end{enumerate}
-\end{dem}\begin{ejem}
+\end{dem}
+\begin{cor}
+    En $\bb R^n$, un subespacio es compacto $\iff$ es cerrado y acotado, con la m\'etrica usual de $\bb R^n$, $(\bb R^n, \mc T_d)$. 
+\end{cor}
+\begin{dem} \, 
+    \begin{itemize}
+        \item[$\Rightarrow)$] Sea $Y\subset \bb R^n$ subespacio compacto. Por ser $\bb R^n$ un espacio $T_2$ o separado, $Y$ es cerrado. Adem\'as, como $\displaystyle Y \subset \bb R^n = \bigcup_{m\in \bb N} B_d(0,m)$, por ser $Y$ compacto existen $m_1, \ldots, m_r \in \bb N$ tales que $\displaystyle Y \subset \bigcup_{i=1}^r B_d(0,m_j) = B_d(0,M)$ siendo $M=\max\{m_1, \ldots, m_r\} \Rightarrow Y$ es acotado.
+        \item[$\Leftarrow)$] Sea $Y \subset \bb R^n$ cerrado acotado. Por ser acotado existen $\{a_i, b_i\}_{i=1}^r$ tal que $Y \subset [a_1,b_1] \times \cdots \times [a_n,b_n]\subset \bb R^n$, donde cada $[a_i,b_i]\subset \bb R$ es compacto, y por el teorema de Tychonoff, $[a_1,b_1] \times \cdots \times [a_n,b_n]$ es compacto, as\'i $Y$ es cerrado de un compacto, luego $Y$ es compacto.
+    \end{itemize}
+\end{dem}\begin{obs}[Contraejemplo]
 La hip\'otesis de compacidad sobre $Y$ en el lema del tubo es imprescindible. Consideremos $X = Y = \bb R$ con la topolog\'ia usual y la gr\'afica de la funci\'on $f(x) = \frac{1}{x}$ (para $x \neq 0$):
 \[
     \Gamma_f = \left\{\left(x, \frac{1}{x}\right) \in \bb R^2 \;\middle|\; x \in \bb R - \{0\}\right\} = \{(x,y) \in \bb R^2 \mid xy = 1\}.
@@ -294,9 +303,8 @@ Como la aplicaci\'on $g \colon \bb R^2 \to \bb R$ dada por $g(x,y) = xy$ es cont
 es un abierto de $\bb R \times \bb R$ que contiene a la fibra vertical $\{0\} \times \bb R$ (pues $0 \cdot y = 0 \neq 1$ para todo $y \in \bb R$).
 
 Sin embargo, no existe ning\'un abierto $W \subset \bb R$ con $0 \in W$ tal que $W \times \bb R \subset U$ (es decir, ning\'un entorno tubular vertical de $\{0\} \times \bb R$ que no corte a $\Gamma_f$). En efecto, para cualquier abierto $W$ con $0 \in W$, existe $\varepsilon > 0$ tal que $(-\varepsilon, \varepsilon) \subset W$; tomando cualquier $x \in (0, \varepsilon)$, el punto $\left(x, \frac{1}{x}\right)$ pertenece a $W \times \bb R$ pero tambi\'en a $\Gamma_f$, luego $\left(x, \frac{1}{x}\right) \notin U$. Esto ocurre porque el factor $Y = \bb R$ no es compacto.
-
 \begin{center}
-\begin{tikzpicture}[scale=0.95, >=Stealth]
+\begin{tikzpicture}[scale=0.9, >=Stealth]
 
     % --- Abierto U = R^2 \ Gamma_f (fondo) ---
     \fill[blue!7] (-3.2, -3.2) rectangle (3.2, 3.2);
@@ -346,25 +354,18 @@ Sin embargo, no existe ning\'un abierto $W \subset \bb R$ con $0 \in W$ tal que 
 
 \end{tikzpicture}
 \end{center}
-\end{ejem}
-\begin{cor}
-    En $\bb R^n$, un subespacio es compacto $\iff$ es cerrado y acotado, con la m\'etrica usual de $\bb R^n$, $(\bb R^n, \mc T_d)$. 
-\end{cor}
-\begin{dem} \, 
-    \begin{itemize}
-        \item[$\Rightarrow)$] Sea $Y\subset \bb R^n$ subespacio compacto. Por ser $\bb R^n$ un espacio $T_2$ o separado, $Y$ es cerrado. Adem\'as, como $Y \subset \bb R^n = \bigcup_{m\in \bb N} B_d(0,m)$, por ser $Y$ compacto existen $m_1, \ldots, m_r \in \bb N$ tales que $\displaystyle Y \subset \bigcup_{i=1}^r B_d(0,m_j) = B_d(0,M)$ siendo $M=\max\{m_1, \ldots, m_r\} \Rightarrow Y$ es acotado.
-        \item[$\Leftarrow)$] Sea $Y \subset \bb R^n$ cerrado acotado. Por ser acotado existen $\{a_i, b_i\}_{i=1}^r$ tal que $Y \subset [a_1,b_1] \times \cdots \times [a_n,b_n]\subset \bb R^n$, donde cada $[a_i,b_i]\subset \bb R$ es compacto, y por el teorema de Tychonoff, $[a_1,b_1] \times \cdots \times [a_n,b_n]$ es compacto, as\'i $Y$ es cerrado de un compacto, luego $Y$ es compacto.
-    \end{itemize}
-\end{dem}
+\end{obs}
 \section{Compacidad por cerrados}
 \begin{defi}
     Sea $X$ espacio topol\'ogico, $\{A_i\}_{i\in I}$ una familia de subconjuntos de $X$. Se dice que la familia $\{A_i\}_{i\in I}$ tiene la \textbf{propiedad de las intersecciones finitas (p.i.f.)} si para cualquier familia finita $i_1, \ldots, i_r \subset I$ se verifica que $\displaystyle \bigcap_{j=1}^r A_{i_j} \neq \emptyset$.
 \end{defi}
 \begin{ejem}
-    Consideremos la familia $\left\{ \left(0,\frac{1}{n}\right] \subset \bb R \right\}_{n \in \bb N}$, que tiene la propiedad de las intersecciones finitas, ya que para cualquier $n_1, \ldots, n_r \in \bb N$ se verifica que $\displaystyle \bigcap_{j=1}^r \left(0,\frac{1}{n_j}\right] = \left(0,\frac{1}{\max\{n_1, \ldots, n_r\}}\right] \neq \emptyset$. Sin embargo, $\displaystyle \bigcap_{n\in \bb N} \left(0,\frac{1}{n}\right] = \emptyset$, por lo que la familia no tiene la propiedad de las intersecciones infinitas.
+    Consideremos la familia $\left\{ \left(0,\frac{1}{n}\right] \subset \bb R \right\}_{n \in \bb N}$, que tiene la propiedad de las intersecciones finitas, ya que para cualquier $n_1, \ldots, n_r \in \bb N$ se verifica que 
+    $$\displaystyle \bigcap_{j=1}^r \left(0,\frac{1}{n_j}\right] = \left(0,\frac{1}{\max\{n_1, \ldots, n_r\}}\right] \neq \emptyset$$
+    Sin embargo, $\displaystyle \bigcap_{n\in \bb N} \left(0,\frac{1}{n}\right] = \emptyset$, por lo que la familia no tiene la propiedad de las intersecciones infinitas.
 \end{ejem}
 \begin{prop}
-    Un espacio topol\'ogico es compacto $\iff$ para toda familia de cerrados $\{C_i\}_{i \in I}$ con la p.i.f. se verifica $\bigcap_{i \in I} C_i \neq \emptyset$.
+    Un espacio topol\'ogico es compacto $\iff$ para toda familia de cerrados $\{C_i\}_{i \in I}$ con la p.i.f. se verifica que $\displaystyle \bigcap_{i \in I} C_i \neq \emptyset$.
 \end{prop}
 \begin{dem} \, 
     \begin{itemize}
@@ -379,12 +380,12 @@ Sin embargo, no existe ning\'un abierto $W \subset \bb R$ con $0 \in W$ tal que 
 \begin{cor}
     Si $X$ es compacto, para toda familia descendente de cerrados $\{C_n\}_{n\in \bb N}$, es decir, con 
     $$C_1 \supset C_2 \supset \cdots \supset C_n \supset \cdots$$
-    se verifica que $\bigcap_{n \in \bb N} C_n\neq \emptyset$.
+    se verifica que $\displaystyle \bigcap_{n \in \bb N} C_n\neq \emptyset$.
 
     \noindent \textit{Nota.} Se usa para la demostraci\'on del Teorema de Bolzano.
 \end{cor}
 \begin{dem}
-    Como la familia $\{C_n\}$ tiene la p.i.f. entonces por ser $X$ compacto, $\bigcap_{n \in \bb N} C_n \neq \emptyset$. 
+    Como la familia $\{C_n\}$ tiene la p.i.f. entonces por ser $X$ compacto, $ \displaystyle \bigcap_{n \in \bb N} C_n \neq \emptyset$. 
 \end{dem}
 \begin{lem}
     Sea $X$ espacio separado y sin puntos aislados. Se verifica que oara todo $x\in X$ y todo abierto no vac\'io $U\subset X$ con $x\in U$, existe un abierto no vac\'io $V\subset U$ con $x\notin \overline{V}$.
@@ -396,7 +397,7 @@ Sin embargo, no existe ning\'un abierto $W \subset \bb R$ con $0 \in W$ tal que 
     Si $X$ es compacto separado y sin puntos ailsados (sin puntos abiertos), entonces $X$ no es contable (ni finito ni numerable). 
 \end{prop}
 \begin{dem}
-    Usaremos el anterior lema. Para ver que no es contable veamos que para toda $f: \bb N \longrightarrow X$ no es epiyectiva. Sea $X\supsetneqq \Im f = \{f(n)\coloneqq x_n : n\in \bb N\}$ tenemos una sucesi\'on. Construimos una familia de cerrados cumpliendo el lema y siendo p.i.f.
+    Usaremos el anterior lema. Para ver que no es contable veamos que para toda $f: \bb N \longrightarrow X$ no es epiyectiva. Sea $X\supsetneqq \Im f = \{f(n)\coloneqq x_n : n\in \bb N\}$ tenemos una sucesi\'on. Construimos una familia de cerrados cumpliendo el lema y con la p.i.f.
 
     Sea $x_1 \in X = U_1$ abierto, aplicando el lema, existe un abierto $V_1 \subset U$ con $x_1 \nin \overline{V_1}$.
 
@@ -410,7 +411,7 @@ Sin embargo, no existe ning\'un abierto $W \subset \bb R$ con $0 \in W$ tal que 
     $$V_1 \supset V_2 \supset \cdots \supset V_n \supset \cdots \quad \Rightarrow \quad \overline V_1 \supset \overline V_2 \supset \cdots \supset \overline V_n \supset \cdots $$
     es una cadena descendente de cerrados de $X$, que es compacto, luego por el corolario anterior, $\bigcap_{n\in \bb N} \overline V_n \neq \emptyset$. 
     
-    Sea $x\in \bigcap_{n\in \bb N} \overline V_n$, si $x = x_m$ para alg\'un $m$ $\iff x\in \Im f$, entonces $x =x_m \in \overline V_m$ (por estar en la intersecci\'on, est\'a en todos). Llegando a contradicci\'on pues $x_m \nin \overline V_m$. Por tanto, $x\nin \Im f$. 
+    Sea $x\in \bigcap_{n\in \bb N} \overline V_n$, si $x = x_m$ para alg\'un $m$ $\iff x\in \Im f$, entonces $x =x_m \in \overline V_m$ (por estar en la intersecci\'on, est\'a en todos). Llegando a contradicci\'on pues $x_m \nin \overline V_m$. Por tanto, $x\nin \Im f$. \qedhere 
 \end{dem}
 \begin{cor}
     $\bb R^n$ no es contable. 
@@ -423,3 +424,131 @@ Sin embargo, no existe ning\'un abierto $W \subset \bb R$ con $0 \in W$ tal que 
 
     O que si $x\in W$ compacto, $x\in \overline{V} \subset \overline{W}$ con $\overline{V}$ compacto. 
 \end{defi}
+\begin{defi}
+Un espacio topológico $X$ es \textbf{localmente compacto} si para cada $x \in X$ existe un entorno compacto $K$ de $x$, es decir, un subconjunto compacto $K \subset X$ tal que $x \in K^\circ \subset K \subset X$.
+\end{defi}
+
+\begin{obs}
+Si $X$ es $T_2$ y localmente compacto, dado un entorno compacto $K$ de $x$, como $K$ es compacto en un espacio $T_2$ entonces $K$ es cerrado, luego
+\[
+    x \in K^\circ \subset \overline{K^\circ} \subset K \subset X.
+\]
+Al ser $\overline{K^\circ}$ un cerrado contenido en el compacto $K$, resulta que $\overline{K^\circ}$ es compacto. Tomando $V \coloneqq K^\circ$, concluimos que existe un abierto $V \subset X$ tal que $x \in V \subset \overline{V} \subset X$ con $\overline{V}$ compacto.
+\end{obs}
+
+\begin{ejem}
+$\bb R^n$ es localmente compacto. En efecto, para todo $x \in \bb R^n$ se tiene
+\[
+    x \in B_d(x, 1) \subset \overline{B_d(x, 1)} \subset B_d(x, 2).
+\]
+Como $\overline{B_d(x, 1)}$ es cerrado y acotado en $\bb R^n$, es compacto, por lo que constituye un entorno compacto de $x$.
+\end{ejem}
+
+\begin{teo}
+Sea $X$ un espacio topológico separado ($T_2$). Entonces $X$ es localmente compacto $\iff$ para todo punto $x \in X$, los entornos compactos de $x$ forman una base de entornos (equivalentemente: para todo $x \in X$ y todo abierto $U \subset X$ con $x \in U$, existe un abierto $V \subset X$ tal que $x \in V \subset \overline{V} \subset U$ y $\overline{V}$ es compacto).
+\end{teo}
+\begin{dem} \,
+\begin{itemize}
+    \item[$\Leftarrow)$] Es trivial: dado $x \in X$, como $X$ es un abierto que contiene a $x$, por definición de base de entornos compactos existe un entorno compacto $K$ de $x$ tal que $x \in K^\circ \subset K \subset X$.
+    \item[$\Rightarrow)$] Sea $x \in X$ y sea $U \subset X$ un abierto tal que $x \in U$. Como $X$ es localmente compacto, existe un entorno compacto $K$ de $x$, es decir, $x \in K^\circ \subset K \subset X$ con $K$ compacto en $X$. Al ser $X$ separado ($T_2$), el compacto $K$ es cerrado en $X$.
+
+    Consideramos el subconjunto
+    \[
+        A \coloneqq K - U = K \cap (X - U).
+    \]
+    Como $K$ y $X - U$ son cerrados, $A$ es cerrado; además $A \subset K$ con $K$ compacto, luego $A$ es compacto. Por otro lado, como $x \in U$, se tiene $x \notin X - U$ y por tanto $x \notin A$.
+
+    Al ser $X$ separado ($T_2$), podemos separar el punto $x$ y el compacto $A$ mediante abiertos disjuntos: existen abiertos $V_x, V_A \subset X$ tales que
+    \[
+        x \in V_x, \qquad A \subset V_A \qquad \text{y} \qquad V_x \cap V_A = \emptyset.
+    \]
+    *(Nota: si $A = \emptyset$, basta tomar $V_x = X$ y $V_A = \emptyset$, o bien observar directamente que $K \subset U$).*
+
+    Definimos el abierto $V \coloneqq V_x \cap K^\circ$, que verifica $x \in V$. Como $V \subset K^\circ \subset K$ y $K$ es cerrado, se cumple $\overline{V} \subset K$; al ser $\overline{V}$ un cerrado contenido en el compacto $K$, resulta que $\overline{V}$ es compacto.
+
+    Se verifica que $\overline{V} \cap A = \emptyset$. En efecto, supongamos por reducción al absurdo que existe $y \in \overline{V} \cap A$. Entonces:
+\[
+    \left.
+    \begin{aligned}
+        y &\in A \subset V_A \text{ (abierto)} \\
+        y &\in \overline{V}
+    \end{aligned}
+    \right\}
+    \underset{\text{def. cierre}}{\implies} V_A \cap V \neq \emptyset.
+\]
+Sin embargo, como $V \subset V_x$, se tiene $V_A \cap V \subset V_A \cap V_x = \emptyset$, lo que supone una contradicción.
+
+Por tanto, $\overline{V} \cap A = \emptyset$, lo que por las leyes de De Morgan equivale a:
+\[
+    \overline{V} \subset X - A = X - \big(K \cap (X - U)\big) = (X - K) \cup U.
+\]
+Como ya sabíamos que $\overline{V} \subset K$, el conjunto $\overline{V}$ no tiene puntos en $X - K$, luego concluimos que $\overline{V} \subset U$. Así, $x \in V \subset \overline{V} \subset U$ con $\overline{V}$ compacto.
+\end{itemize}\end{dem}
+\begin{cor}
+Se verifica que:
+\begin{enumerate}
+    \item[a)] Si $X$ es localmente compacto y $C \subset X$ es cerrado $\implies C$ es localmente compacto.
+    \item[b)] Si $X$ es localmente compacto y separado ($T_2$), y $U \subset X$ es abierto $\implies U$ es localmente compacto.
+\end{enumerate}
+\end{cor}
+\begin{dem}
+\begin{enumerate}
+    \item[a)] Sea $x \in C \subset X$. Como $X$ es localmente compacto, existe un entorno compacto $K \subset X$ de $x$ tal que $x \in K^\circ \subset K$. Intersecando con $C$, obtenemos:
+    \[
+        x \in \underbrace{C \cap K^\circ}_{\text{abierto en } C} \subset \underbrace{C \cap K}_{\substack{\text{cerrado en } K \\ \Downarrow \\ \text{compacto}}} \subset K \subset X,
+    \]
+    con $C \cap K \subset C$. En efecto, $C \cap K^\circ$ es abierto en $C$ con la topolog\'ia inducida por ser $K^\circ$ abierto en $X$; por otro lado, al ser $C$ cerrado en $X$, $C \cap K$ es cerrado en $K$, y todo cerrado contenido en un compacto es compacto. Por tanto, $C \cap K$ es un entorno compacto de $x$ en $C$, de donde se concluye que $C$ es localmente compacto.
+
+    \item[b)] Sea $x \in U$. Como $X$ es localmente compacto y separado ($T_2$), y $U \subset X$ es un abierto que contiene a $x$, por el teorema anterior existe un entorno compacto $K$ de $x$ tal que
+    \[
+        x \in K^\circ \subset K \subset U.
+    \]
+    Dado que $K^\circ$ es abierto en $X$ y est\'a contenido en $U$, $K^\circ = K^\circ \cap U$ es tambi\'en abierto en $U$. Por tanto, $K$ es un entorno compacto de $x$ en $U$ y concluimos que $U$ es localmente compacto.
+\end{enumerate}
+\end{dem}
+
+\begin{obs}
+\begin{enumerate}
+    \item Si $X$ es compacto $\implies X$ es localmente compacto (para cada $x \in X$, el propio $X$ es abierto y compacto, luego es un entorno compacto de $x$).
+
+    \item Si $K_1, \ldots, K_n \subset X$ son subespacios compactos $\implies \displaystyle\bigcup_{i=1}^n K_i$ es compacto. \emph{(Queda como ejercicio(164).)}
+
+    \emph{Idea:} dado un recubrimiento por abiertos $\displaystyle\bigcup_{i=1}^n K_i \subset \bigcup_{j \in J} U_j$, cada $K_i$ queda recubierto por $\{U_j\}_{j \in J}$ y, al ser compacto, est\'a incluido en una uni\'on finita de dichos abiertos; la uni\'on de esas $n$ colecciones finitas forma un subrecubrimiento finito de $\displaystyle\bigcup_{i=1}^n K_i$.
+    % --- Continuación de Observaciones (apartado 3) ---
+    \item[3)] Si $X$ es separado ($T_2$) y $\{K_i\}_{i \in I}$ (con $I \neq \emptyset$) es una familia de subespacios compactos de $X$, entonces $\displaystyle\bigcap_{i \in I} K_i \subset X$ es compacto.
+
+    \emph{En efecto:} como $X$ es $T_2$, cada $K_i$ es cerrado en $X$, luego $\displaystyle\bigcap_{i \in I} K_i$ es cerrado en $X$ por ser intersecci\'on arbitraria de cerrados. Fijando un $i_0 \in I$, se tiene que $\displaystyle\bigcap_{i \in I} K_i \subset K_{i_0}$ es un cerrado contenido en el compacto $K_{i_0}$ y, por tanto, es compacto.
+\end{enumerate}
+\end{obs}
+
+\begin{defi}
+Sea $X$ un espacio topol\'ogico. Una \textbf{compactificaci\'on} de $X$ es un espacio topol\'ogico $Y$ compacto y separado tal que existe una inmersi\'on abierta densa $X \hookrightarrow Y$, es decir, $\overline{X}^Y = Y$.
+\end{defi}
+
+\begin{obs} \color{red}
+Todo espacio compacto y separado ($T_2$) es normal (y, por tanto, $T_4$, ya que $T_2 \implies T_1$).
+
+\emph{En efecto:} sean $C_1, C_2 \subset X$ dos cerrados disjuntos ($C_1 \cap C_2 = \emptyset$). Si alguno es vac\'io la separaci\'on es trivial; supongamos $C_1, C_2 \neq \emptyset$. Como $X$ es compacto y $C_1, C_2$ son cerrados en $X$, ambos son compactos.
+
+Para cada $x_1 \in C_1$, se tiene $x_1 \notin C_2$. Al ser $X$ separado ($T_2$) y $C_2$ compacto, podemos separar el punto $x_1$ y el compacto $C_2$: existen abiertos $V_{x_1}, V_{C_2}^{x_1} \subset X$ tales que
+\[
+    x_1 \in V_{x_1}, \qquad C_2 \subset V_{C_2}^{x_1} \qquad \text{y} \qquad V_{x_1} \cap V_{C_2}^{x_1} = \emptyset.
+\]
+Entonces $\{V_{x_1}\}_{x_1 \in C_1}$ es un recubrimiento por abiertos de $C_1$ ($C_1 \subset \bigcup_{x_1 \in C_1} V_{x_1}$). Al ser $C_1$ compacto, existen finitos puntos $x_{11}, \ldots, x_{1r} \in C_1$ tales que
+\[
+    C_1 \subset V_{x_{11}} \cup \cdots \cup V_{x_{1r}} \eqqcolon V_{C_1},
+\]
+donde $V_{C_1}$ es abierto en $X$. Definimos ahora
+\[
+    V_{C_2} \coloneqq V_{C_2}^{x_{11}} \cap \cdots \cap V_{C_2}^{x_{1r}}.
+\]
+Como es una intersecci\'on finita de abiertos que contienen a $C_2$, resulta que $V_{C_2}$ es abierto y $C_2 \subset V_{C_2}$. Adem\'as, $V_{C_1}$ y $V_{C_2}$ son disjuntos:
+\[
+    V_{C_1} \cap V_{C_2}
+    = \left(\bigcup_{k=1}^r V_{x_{1k}}\right) \cap \left(\bigcap_{j=1}^r V_{C_2}^{x_{1j}}\right)
+    = \bigcup_{k=1}^r \left(V_{x_{1k}} \cap \bigcap_{j=1}^r V_{C_2}^{x_{1j}}\right)
+    \subseteq \bigcup_{k=1}^r \underbrace{\left(V_{x_{1k}} \cap V_{C_2}^{x_{1k}}\right)}_{\emptyset}
+    = \emptyset.
+\]
+Por consiguiente, $X$ es normal (y al ser $T_2$, en particular $T_1$, es $T_4$). \footnote{(Repasar 04/12/2026, el argumento es exactamente el mismo que ya usamos para separar un punto y un compacto en un espacio $T_2$, aplicado ahora un nivel más arriba (separando primero cada punto $x_1 \in C_1$ del compacto $C_2$, sacando un subrecubrimiento finito de $C_1$ y haciendo la intersección finita de los abiertos que envolvían a $C_2$ para que siga siendo abierto y disjunto de la unión). Lo único que faltaba escribir al principio en los apuntes de clase era partir de dos cerrados disjuntos $C_1, C_2 \subset X$ (que resultan ser compactos porque $X$ es compacto) y comprobar al final que $V_{C_1} \cap V_{C_2} = \emptyset$.)}
+\end{obs}
