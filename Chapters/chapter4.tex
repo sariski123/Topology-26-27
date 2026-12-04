@@ -554,11 +554,12 @@ Sea $X$ un espacio topol\'ogico separado. Definimos el conjunto $X^* = X \sqcup 
 $$\bt X \rar[hook] & X^* \\[-5mm] x \rarmaps & x=(1,x) \et$$
 pensamos $X\subset X^*$ como un subconjunto de $X^*$ y $\infty \notin X$.
 \begin{defi}
-    La topología de Alexandroff en $X^*$ se define como
+    La \textbf{topología de Alexandroff} en $X^*$ se define como
     $$\mc T_{X^*} \coloneqq \begin{cases}
-        1) \, U \subset X \subset X^* \text{ con } U \text{ abierto en } X, \\ 
-        2) \, X^* - K \subset X^* \text{ con } K\subset X\subset X^* \text{ compacto en } X.
+        U \subset X \subset X^* \text{ con } U \text{ abierto en } X, &  1) \quad\\ 
+        X^* - K \subset X^* \text{ con } K\subset X\subset X^* \text{ compacto en } X & 2) \quad 
     \end{cases}$$
+    es decir, tenemos dos tipos de abiertos, 1) y 2).
 \end{defi}
 \begin{prop}
     En efecto, $\mc T_{X^*}$ es una topología en $X^*$.
@@ -573,17 +574,17 @@ pensamos $X\subset X^*$ como un subconjunto de $X^*$ y $\infty \notin X$.
             y $K_1 \cup K_2 \subset X$ es compacto, luego $V_1 \cap V_2 \in \mc T_{X^*}$.
             \item $V_1 \subset X$ abierto y $V_2 = X^* - K_2$ con $K_2 \subset X$ compacto. Entonces $V_1\cap V_2= V_1\cap (X^* - K_2) = V_1\cap (X - K_2)$ donde $K_2$ es cerrado en $X$ (por ser compacto en un espacio separado), por lo que $X - K_2$ es abierto en $X$, y así $V_1 \cap (X - K_2)$ es intersección de dos abiertos de $X$, luego $V_1\cap (X - K_2)$ es intersecci\'on de abiertos, luego $V_1\cap V_2$ es abierto en $X$ y por tanto $V_1 \cap V_2 \in \mc T_{X^*}$ pues es del primer tipo.
         \end{enumerate}
-        \item Sea $\{V_i\}_{i \in I} \subset \mc T_{X^*}$ una familia de abiertos. Si $V_i \subset X^*$ abierto para todo $i \in I$, veamos que entonces $\bigcup_{i \in I} V_i \in \mc T_{X^*}$. Separamos casos
+        \item Sea $\{V_i\}_{i \in I} \subset \mc T_{X^*}$ una familia de abiertos. Si $V_i \subset X^*$ abierto para todo $i \in I$, veamos que entonces $\bigcup_{i \in I} V_i \in \mc T_{X^*}$. Separamos casos:
         \begin{enumerate}
         \item Si $\{V_i\}_{i \in I} \subset \mc T_X$, entonces $\bigcup_{i \in I} V_i\in \mc T_X$ y por tanto $\bigcup_{i \in I} V_i \in \mc T_{X^*}$.
         \item $\{V_i = X^* - K_i\}_{i \in I}$ con $\{K_i \subset X\}$ compacto. Entonces
         $$\bigcup_{i\in I} V_i = \bigcup_{i\in I} (X^* - K_i) = X^* - \bigcap_{i\in I} K_i $$
         y $\bigcap_{i\in I} K_i \subset X$ es compacto por la observaci\'on anterior, luego $\bigcup_{i\in I} V_i \in \mc T_{X^*}$.
-        \item Sean $\{V_i\}_{i \in I} = \{V_s\}_{s\in I} \cup \{V_t\}_{t\in T}$ siendo cada familia de cada uno de los tipos de abiertos en $X^*$. Entonces
-        $$\bigcup_{i\in I} V_i = \bigcup_{s\in I} V_s \cup \bigcup_{t\in T} V_t = U_1 \cup U_2$$
-        y as\'i $U_1 = \bigcup_{s\in I} V_s \in \mc T_{X^*}$ y $U_2 = X^* - K=\bigcup_{t\in T} V_t \in \mc T_{X^*}$, son de cada tipo luego veamos que $U_1 \cup U_2 \in \mc T_{X^*}$
+        \item Sean $\{V_i\}_{i \in I} = \{V_s\}_{s\in S} \cup \{V_t\}_{t\in T}$ siendo cada familia de cada uno de los tipos de abiertos en $X^*$. Entonces separamos la uni\'on de la familia en cada tipo de abiertos
+        $$\bigcup_{i\in I} V_i = \bigcup_{s\in S} V_s \cup \bigcup_{t\in T} V_t = U_1 \cup U_2 \qquad (I = S \sqcup T)$$
+        y as\'i $U_1 = \bigcup_{s\in S} V_s \in \mc T_{X^*}$ y $U_2 = X^* - K = \bigcup_{t\in T} V_t \in \mc T_{X^*}$, son de cada tipo luego veamos que $U_1 \cup U_2 \in \mc T_{X^*}$
         $$U_1 \cup U_2 = U_1 \cup (X^* - K) = X^* - (K \cap (X-U_1)) $$
-        Como $U_1$ es abierto en $X$, $X - U_1$ es cerrado en $X$, luego $K \cap (X - U_1)$ es un cerrado contenido en el compacto $K$, y por consiguiente es compacto en $X$. As\'i, $U_1 \cup U_2 = X^* - \big(K \cap (X - U_1)\big) \in \mc T_{X^*}$ (tipo 2).
+        Como $U_1$ es abierto en $X$, $X - U_1$ es cerrado en $X$, luego $K \cap (X - U_1)$ es un cerrado contenido en el compacto $K$, y por consiguiente es compacto en $X$. As\'i, $U_1 \cup U_2 = X^* - \big(K \cap (X - U_1)\big) \in \mc T_{X^*}$, es decir, un abierto del tipo 2).
         \end{enumerate}
     \end{enumerate}
 \end{dem}
@@ -616,7 +617,7 @@ pensamos $X\subset X^*$ como un subconjunto de $X^*$ y $\infty \notin X$.
         $$V_{\infty} \coloneq X^* - \overline{V}$$
         que es abierto en $X^*$, y contiene a $\infty$. Adem\'as, $x\in V\subset X$ abierto en $X \Rightarrow$ abierto en $X^*$. Pero $V \cap V_{\infty} = V \cap (X^* - \overline{V}) = \emptyset$, luego $X^*$ es separado.
         
-        Veamos que $X^*$ es compacto. Sea $\{V_i\}_{i \in I}$ un recubrimiento abierto de $X^*$. Como $\infty \in X^* = \bigcup_{i \in I} V_i$, existe $i_0 \in I$ tal que $\infty \in V_{i_0}$ (luego abierto del tipo 2), es decir, $V_{i_0}$ abierto en $X^*$, con $V_{i_0} = X^* - K$ con $K \subset X$ compacto, adem\'as las topolog\'ias van bien con estas inclusionoes, por ser inmersi\'on, por el apartado 1)
+        Veamos que $X^*$ es compacto. Sea $\{V_i\}_{i \in I}$ un recubrimiento abierto de $X^*$. Como $\infty \in X^* = \bigcup_{i \in I} V_i$, existe $i_0 \in I$ tal que $\infty \in V_{i_0}$ (luego abierto del tipo 2), es decir, $V_{i_0}$ abierto en $X^*$, con $V_{i_0} = X^* - K$ con $K \subset X$ compacto, adem\'as las topolog\'ias van bien con estas inclusiones, por ser inmersi\'on, por el apartado 1)
         $$ K \subset X \subset X^* = \bigcup_{i \in I} V_i \Rightarrow \exists \, i_1,\ldots, i_r \in I : K \subset V_{i_1}\cup \ldots \cup V_{i_r}$$
         por ser $K$ compacto, y por tanto
         $$X^* = V_{i_1} \cup \ldots \cup V_{i_r} \cup V_{i_0}$$
@@ -625,5 +626,5 @@ pensamos $X\subset X^*$ como un subconjunto de $X^*$ y $\infty \notin X$.
     \end{enumerate}
 \end{dem}
 \begin{obs}
-    Intuitivamente, el espacio de Alexandroff puede ser pensado como la uni\'on del espacio original con un punto infinito, donde los conjuntos abiertos que contienen el punto infinito son aquellos cuyo complemento es compacto en el espacio original, y por ejemplo, con $\bb R$, su compatificación de Alexandroff es homeomorfa a la circunferencia $S^1$ (o al círculo unitario en el plano), donde el punto infinito corresponde al ``punto en el infinito'' de la recta real.
+    Intuitivamente, el espacio de Alexandroff puede ser pensado como la uni\'on del espacio original con un punto infinito, donde los conjuntos abiertos que contienen el punto infinito son aquellos cuyo complemento es compacto en el espacio original. Es decir, a $X$ le falta un punto para ser compacto. Por ejemplo, con $\bb R$, su compatificación de Alexandroff es homeomorfa a la circunferencia $S^1$ (o al círculo unitario en el plano), es decir, a $\bb R$ le falta ese punto para ser compacto (puede verse como el polo norte de $S^1$). Tambi\'en se puede ver como la recta proyectiva real $\bb P_{\bb R}^1$.  
 \end{obs}
