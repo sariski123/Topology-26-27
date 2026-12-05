@@ -19,11 +19,11 @@ Otro ejemplo es el recubrimiento $\left\{V_n = \left(n- \frac{1}{|n|}, (n+1) + \
     Un \textbf{subespacio} topol\'ogico $Y \subset X$ es \textbf{compacto} si lo es como espacio topol\'ogico, es decir, si $(Y, \mc T_X|_Y)$ es compacto.
 \end{defi}
 \begin{prop}
-$Y \subset X$ es subespacio compacto $\iff$ para toda familia de abiertos $\{U_i\}_{i \in I}$ de $X$ tal que $Y \subset \bigcup_{i \in I} U_i$ existen $\{i_1, \ldots, i_r\}\subset I$ tal que $Y \subset U_{i_r} \cup \cdots U_{i_r}$.
+$Y \subset X$ es subespacio compacto $\iff$ para toda familia de abiertos $\{U_i\}_{i \in I}$ de $X$ tal que $Y \subset \bigcup\limits_{i \in I} U_i$ existen $\{i_1, \ldots, i_r\}\subset I$ tal que $Y \subset U_{i_r} \cup \cdots U_{i_r}$.
 \end{prop}
 \begin{dem} \,
 \begin{itemize}
-    \item[$\Rightarrow)$] $Y\subset \displaystyle \bigcup_{i \in I} U_i$, entonces $Y= \displaystyle \bigcup_{i \in I} (U_i\cap Y)$ y $ U_i\cap Y \in \mc T_X|_Y$, luego por ser $Y$ compacto, y tener un subrecubrimiento finito, entonces
+    \item[$\Rightarrow)$] $Y\subset \bigcup\limits_{i \in I} U_i$, entonces $Y= \bigcup\limits_{i \in I} (U_i\cap Y)$ y $ U_i\cap Y \in \mc T_X|_Y$, luego por ser $Y$ compacto, y tener un subrecubrimiento finito, entonces
     $$Y = \bigcup_{j=1}^r U_{i_j} \cap Y \subset \bigcup_{j=1}^r U_{i_j}$$
     Por tanto, $\{U_{i_1}, \ldots, U_{i_r}\}$ recubre a $Y$.
     \item[$\Leftarrow)$] Sea $\{ V_i \}_{i\in I}$ recubrimiento de $Y$ por abiertos de $Y$, entonces existen $\{U_i\}_{i\in I}$ abiertos de $X$ tal que $U_i \cap Y = V_i\, \forall i \in I$. 
@@ -37,7 +37,7 @@ $Y \subset X$ es subespacio compacto $\iff$ para toda familia de abiertos $\{U_i
 Si $X$ es compacto y $Y \subset X$ es cerrado $\Rightarrow$ $Y$ es compacto. 
 \end{prop}
 \begin{dem}
-Sean $\{U_i\}_{i\in I}$ abiertos de $X$ con $\displaystyle Y \subset \bigcup_{i\in I} U_i$, como $Y$ es cerrado, $X-Y$ es abierto, de forma que 
+Sean $\{U_i\}_{i\in I}$ abiertos de $X$ con $Y \subset \bigcup\limits_{i\in I} U_i$, como $Y$ es cerrado, $X-Y$ es abierto, de forma que 
 $$X = Y \cup (X-Y) \subset \bigcup_{i\in I} U_i \cup (X-Y) \subset X \Rightarrow X = \bigcup_{i\in I} U_i \cup (X-Y)$$
 es un recubrimiento de $X$ por abiertos de $X$, pero por ser $X$ compacto, existe $\{i_1, \ldots, i_r \} \subset I$ tal que $X = U_{i_1} \cup \cdots \cup U_{i_r} \cup (X-Y)$ (puede que $X-Y$ aparezca o no en él; en cualquier caso, al añadirlo se mantiene la igualdad). Finalmente, dado cualquier $y \in Y$, se tiene $y \in X$ e $y \nin X-Y$, por lo que necesariamente $y \in U_{i_1} \cup \cdots \cup U_{i_r}$. Por tanto $Y \subset U_{i_1} \cup \cdots \cup U_{i_r}$ y se concluye que $Y$ es compacto. 
 \end{dem}
@@ -61,10 +61,10 @@ $U_x \coloneqq U_x^{y_1} \cap \cdots \cap U_x^{y_r}$ que es abierto por ser inte
 Comprobamos que cumplen todas las condiciones exigidas:
 \begin{itemize}
     \item \textbf{Son abiertos de $X$:} $U_Y$ es abierto por ser unión de abiertos, y $U_x$ es abierto por ser \textbf{intersección finita} de abiertos.
-    \item \textbf{Contienen a $x$ y a $Y$:} Por construcción, $Y \subseteq U_Y$. Además, como $x \in U_x^{y_j}$ para todo $j \in \{1, \dots, r\}$, se tiene $x \in \displaystyle \bigcap_{j=1}^r U_x^{y_j} = U_x$.
+    \item \textbf{Contienen a $x$ y a $Y$:} Por construcción, $Y \subseteq U_Y$. Además, como $x \in U_x^{y_j}$ para todo $j \in \{1, \dots, r\}$, se tiene $x \in \bigcap\limits_{j=1}^r U_x^{y_j} = U_x$.
     \item \textbf{Son disjuntos:} $U_x\cap U_Y = \emptyset$. Sea $z\in U_x \cap U_Y$
     $$\Rightarrow \begin{cases}
-        z\in U_x \Rightarrow z \in U_x^{y_j} \forall j=1,\ldots, r \\ z\in U_Y \Rightarrow z \in U_{y_{j_o}} \text{ para alg\'un } j_o \in \{1, \ldots, r\}
+        z\in U_x \Rightarrow z \in U_x^{y_j}, \quad  \forall \, j=1,\ldots, r \\ z\in U_Y \Rightarrow z \in U_{y_{j_o}} \text{ para alg\'un } j_o \in \{1, \ldots, r\}
     \end{cases}$$
     luego $z\in U_x^{y_{j_o}}\cap U_{y_{j_o}} = \emptyset$, lo cual es una contradicci\'on al suponer que $z \in U_x \cap U_y$. 
 \end{itemize}
@@ -75,8 +75,8 @@ Si $X$ es $T_2$ e $Y\subset X$ es compacto $\Rightarrow Y$ es cerrado. En partic
 \begin{dem}
     $Y$ cerrado $\iff \, X-Y$ es abierto $\iff$ $\forall x\in X-Y$ existe un abierto $U_x$ con $x\in U_x \subset X-Y$ (entorno de todos sus puntos). 
     
-    Sea $x\nin Y$, por hip\'otesis $Y$ es compacto, luego existen abiertos $U_x, UYy$ tales que $x\in U_x, Y \subset U_Y$ con $U_x\cap U_Y =\emptyset$ luego
-    $$U_x\cap Y \subset U_x\cap U_Y = \emptyset \Rightarrow U_x\cap Y = \emptyset \Rightarrow U_x \subset X-Y$$ Así, todo punto $x \in X - Y$ posee un entorno abierto $U_x$ contenido en $X - Y$ (es decir, $X - Y = \bigcup_{x \in X - Y} U_x$), de modo que $X - Y$ es abierto y, por tanto, $Y$ es cerrado en $X$.
+    Sea $x\nin Y$, por hip\'otesis $Y$ es compacto, luego existen abiertos $U_x, U_Y$ tales que $x\in U_x, Y \subset U_Y$ con $U_x\cap U_Y =\emptyset$ luego
+    $$U_x\cap Y \subset U_x\cap U_Y = \emptyset \Rightarrow U_x\cap Y = \emptyset \Rightarrow U_x \subset X-Y$$ Así, todo punto $x \in X - Y$ posee un entorno abierto $U_x$ contenido en $X - Y$ \big(es decir, $X - Y = \bigcup\limits_{x \in X - Y} U_x$\big), de modo que $X - Y$ es abierto y, por tanto, $Y$ es cerrado en $X$.
 
     Para la segunda afirmación, supongamos que $X$ es $T_2$ y compacto:
     \begin{itemize}
@@ -97,7 +97,7 @@ Tomando antiimágenes por $f$ y usando sus propiedades elementales
 \[
     X = f^{-1}(f(X)) \subseteq f^{-1}\!\left(\bigcup_{i \in I} V_i\right) = \bigcup_{i \in I} f^{-1}(V_i) \subseteq X,
 \]
-y como $f^{-1}(V_i)\subset X$, resulta la igualdad $\displaystyle X = \bigcup_{i \in I} f^{-1}(V_i)$.
+y como $f^{-1}(V_i)\subset X$, resulta la igualdad $X = \bigcup\limits_{i \in I} f^{-1}(V_i)$.
 
 Como $f$ es \textbf{continua} y cada $V_i$ es abierto en $Y$, cada conjunto $f^{-1}(V_i)$ es abierto en $X$. Por tanto, $\{f^{-1}(V_i)\}_{i \in I}$ es un recubrimiento abierto de $X$.
 
@@ -173,7 +173,7 @@ En $\bb R$, un subespacio es compacto $\iff$ es cerrado y acotado, con la m\'etr
 \begin{lem} Un espacio topol\'ogico es compacto $\iff$ verifica la definic\'on de compacto para recubrimientos por abiertos de una subbase. 
 \end{lem}
 \begin{dem}
-    Demostrar (Kelley). 
+    \textcolor{red}{Demostrar} (Kelley). 
 \end{dem}
 \begin{lem}
     [del tubo o entorno tubular] Sean $X,Y$ espacios topol\'ogicos con $Y$ compacto. Sea $U\subset X\times Y$ tal que existe un punto $x_o \in X$ tal que $\{x_o\} \times Y \subset U$. 
@@ -522,9 +522,10 @@ Se verifica que:
 \begin{defi}
 Sea $X$ un espacio topol\'ogico. Una \textbf{compactificaci\'on} de $X$ es un espacio topol\'ogico $Y$ compacto y separado tal que existe una inmersi\'on abierta densa $X \hookrightarrow Y$, es decir, $\overline{X}^Y = Y$.
 \end{defi}
-\begin{obs} \color{red}
+\begin{obs}
 Todo espacio compacto y separado ($T_2$) es normal (y, por tanto, $T_4$, ya que $T_2 \implies T_1$).
 
+\color{red}
 \emph{En efecto:} sean $C_1, C_2 \subset X$ dos cerrados disjuntos ($C_1 \cap C_2 = \emptyset$). Si alguno es vac\'io la separaci\'on es trivial; supongamos $C_1, C_2 \neq \emptyset$. Como $X$ es compacto y $C_1, C_2$ son cerrados en $X$, ambos son compactos.
 
 Para cada $x_1 \in C_1$, se tiene $x_1 \notin C_2$. Al ser $X$ separado ($T_2$) y $C_2$ compacto, podemos separar el punto $x_1$ y el compacto $C_2$: existen abiertos $V_{x_1}, V_{C_2}^{x_1} \subset X$ tales que

@@ -658,7 +658,7 @@ Alrededor del punto (localmente) el espacio es conexo (resp. arcoconexo): no sab
 Si $X$ es localmente arcoconexo $\implies$ $X$ es localmente conexo (pues todo espacio arcoconexo es conexo).
 \end{defi}
 
-\begin{ejems}
+\begin{ejems} \, 
 \begin{itemize}
     \item Las bolas abiertas $B_d(x, \varepsilon) \subset \mathbb{R}^n$ son localmente arcoconexas (y por tanto localmente conexas): para todo $y \in B_d(x, \varepsilon)$, existe $\delta > 0$ tal que $\underbrace{B_d(y, \delta)}_{\text{arcoconexa}} \subset B_d(x, \varepsilon)$.
     \item $(\mathbb{R}^n,\mc T_d)$ es localmente arcoconexo $\implies$ localmente conexo (las bolas forman base de entornos). En resumen, $\mathbb{R}^n$ es conexo, arcoconexo, localmente conexo y localmente arcoconexo.
@@ -749,7 +749,7 @@ Como $C_x$ es componente conexa, es conexa. Además, $X$ es localmente arcoconex
     
     1) $\not\Rightarrow$ 2) con los contraejemplos del seno y el peine.
 
-    3)$\not\Rightarrow$ 1) y 4)$\not\Rightarrow$ 2) tienen el mismo contraejemplo. 
+    3) $\not\Rightarrow$ 1) y 4) $\not\Rightarrow$ 2) tienen el mismo contraejemplo. 
     
     Consideramos en $(\bb R, \, \mc T_d)$ el subconjunto $Y = (-1,0) \cup (0,1)$. No es conexo y por tanto no es arcoconexo. Sin embargo es localmente conexo y localmente arcoconexo. $(-1,0)$ conexo y arcoconexo, igual para $(0,1)$. Es decir, localmente verifica ambas. Sus componentes conexas/arcoconexas son $(-1,0), (0,1)$. 
 
@@ -809,7 +809,7 @@ Dos rectas que se cortan son conexas pero no irreducibles. Dos rectas paralelas 
     3) $\Rightarrow$ 1) Supongamos que $X$ no es irreducible $\Rightarrow X = C_1 \cup C_2$ con $X \neq C_i, i =1,2$. Pasando al complementario, 
     $$\begin{cases}
         \emptyset \neq X- C_1 \ni x \, (\text{por ser no vac\'io})\\ \emptyset \neq X- C_1 =U_2 \text{ es denso}
-    \end{cases} \Rightarrow x\in \overline{U_2} \Rightarrow (X-C_1) \cap (X-C_2) \neq \emptyset \Rightarrow C_1 \cup C_2 \neq X $$
+    \end{cases} \Rightarrow x\in \overline{U}_2 \Rightarrow (X-C_1) \cap (X-C_2) \neq \emptyset \Rightarrow C_1 \cup C_2 \neq X $$
     llegando a contradicci\'on por suponer que $X \neq C_i, i=1,2$.
 \end{dem}
 \begin{propi}
@@ -830,7 +830,7 @@ Si $X$ no es irreducible se definen las
     Las \textbf{componentes irreducibles} de $X$ son los mayores subespacios de $X$ irreducibles. 
 \end{defi}
 \begin{obs}
-    Existen por el Lema de Zorn. En un poset tal que toda cadena ascendente tiene supremo, entonces existen elementos maximales. Se consideran $\{\text{subespacios irreducibles de } X\} \neq \emptyset$, no vac\'io pues dado $x\in X$, $\{x\}\in \{\text{subespacios irreducibles de } X\}$. Dada una cadena $Y_1 \subset Y_2 \subset \cdots \subset Y_n \subset \cdots$, entonces $\bigcup_{i=1}^{\infty} Y_i$ es el supremo de la cadena. As\'i, $X = \bigcup_{i\in I} E_i$ con $E_i$ componentes irreducibles. 
+    Existen por el Lema de Zorn. En un poset tal que toda cadena ascendente tiene supremo, entonces existen elementos maximales. Se consideran $\{\text{subespacios irreducibles de } X\} \neq \emptyset$, no vac\'io pues dado $x\in X$, $\{x\}\in \{\text{subespacios irreducibles de } X\}$. Dada una cadena $Y_1 \subset Y_2 \subset \cdots \subset Y_n \subset \cdots$, entonces $\bigcup\limits_{i=1}^{\infty} Y_i$ es el supremo de la cadena. As\'i, $X = \bigcup\limits_{i\in I} E_i$ con $E_i$ componentes irreducibles. 
 \end{obs}
 \section{Ejercicios}\begin{ejer}[139] \textbf{Teorema del punto fijo.} Sea $f \colon [0,1] \to [0,1]$ una aplicación continua. Entonces existe $t \in [0,1]$ tal que $f(t) = t$.
 \end{ejer}
@@ -848,20 +848,17 @@ Dado que $[0,1]$ es conexo y $g$ es continua, su imagen $\operatorname{Im} g = g
     Como $g(1) \le 0 \le g(0)$ y $I$ es un intervalo que contiene a $g(0)$ y $g(1)$, se cumple $[g(1), g(0)] \subseteq I = \operatorname{Im} g$. En particular, $0 \in \operatorname{Im} g$, es decir, existe $t \in [0,1]$ tal que $g(t) = 0$, lo que equivale a $f(t) - t = 0$, es decir, $f(t) = t$.
 \end{itemize}
 \end{dem}
-\begin{ejems}
+\begin{ejems} \,
 \begin{itemize}
     \item $(\mathbb{R}, \mc T_{\mathrm{sorg}}) = \langle [a,b) : a,b \in \mathbb{R} \rangle$ es totalmente inconexo.
 
     \item $(\mathbb{R}, \mc T_{\mathrm{kol}})$ con $\mc T_{\mathrm{kol}} = \{(a,\infty) : a \in \mathbb{R}\} \cup \{\emptyset, \mathbb{R}\}$ es \textbf{irreducible} (no hay dos cerrados distintos del total, o dos abiertos siempre se cortan). Sin embargo, \textbf{no es conexo} (dos abiertos siempre se cortan, en particular $(a,\infty) \cap (b,\infty) = (\max\{a,b\}, \infty) \neq \emptyset$). En general, para abiertos $U, V$, se tiene $U \cap V \in \{U, \emptyset, V\}$. Esto implica que $\mathbb{R}$ es irreducible y, dado que cualquier subespacio de un espacio irreducible es irreducible, todo $Y \subset \mathbb{R}$ es irreducible en esta topología.
 \end{itemize}
 \end{ejems}
-
-
 \begin{ejer}[130]
 $X$ es conexo $\iff$ todo cerrado no trivial $C \subset X$ ($C \neq \emptyset, X$) tiene frontera no vacía ($\operatorname{Fr}(C) \neq \emptyset$).
 \end{ejer}
-
-\begin{dem}
+\begin{dem} \,
 \begin{itemize}
     \item[$(\Rightarrow)$] Sea $C \subset X$ un cerrado no trivial y supongamos por reducción al absurdo que $\operatorname{Fr}(C) = \emptyset$. Entonces:
     \[
@@ -876,20 +873,16 @@ $X$ es conexo $\iff$ todo cerrado no trivial $C \subset X$ ($C \neq \emptyset, X
     lo cual es una contradicción. Por consiguiente, toda separación debe ser trivial y $X$ es conexo.
 \end{itemize}
 \end{dem}
-
 \begin{ejer}[133]
 Sea $X$ un conjunto y sean $\mathcal{T}, \mathcal{T}'$ dos topologías en $X$ con $\mathcal{T} \subseteq \mathcal{T}'$. Si $X$ es conexo con $\mathcal{T}'$, entonces $X$ es conexo con $\mathcal{T}$.
 \end{ejer}
-
 \begin{dem}
 Si $D \subset X$ es abierto y cerrado por $\mathcal{T}$, entonces $D$ es también abierto y cerrado por $\mathcal{T}'$. Por tanto, si $(X, \mathcal{T}')$ no admite separaciones no triviales, $(X, \mathcal{T})$ tampoco puede admitirlas.
 \end{dem}
-
 \begin{ejer}[134]
 $X$ es conexo $\iff$ las únicas funciones continuas $f \colon X \to \mathbb{R}$ que toman un número finito de valores son las funciones constantes.
 \end{ejer}
-
-\begin{dem}
+\begin{dem} \,
 \begin{itemize}
     \item[$(\Rightarrow)$] Sea $f \colon X \to \mathbb{R}$ continua. Como $X$ es conexo, $\operatorname{Im} f \subset \mathbb{R}$ es conexo. Dado que los únicos subespacios conexos de $\mathbb{R}$ son los puntos y los intervalos:
     \[

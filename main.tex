@@ -1,7 +1,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%  PREAMBLE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\documentclass[10pt,a4paper,openany]{book}
+\documentclass[10pt,a4paper,twoside,openright]{book}
 
 \usepackage{preamble}
 
@@ -15,34 +15,48 @@
 
 % PORTADA/PREFACIO/ÍNDICE --------------------------------------------
 
+
+%\includeonly{Chapters/chapter4}
+
+
 \begin{document}
 \frontmatter
 \pagenumbering{roman}
 
 % Portada
-\input{titlepage} \tableofcontents
+\input{titlepage} 
+
+\tableofcontents
 
 % Prefacio
 %\include{Chapters/preface}
-\cleardoublepage
+%\cleardoublepage
 
 % Índice
-\let\cleardoublepage\clearpage %quita la página en blanco
+%\let \cleardoublepage \clearpage %quita la página en blanco
 
 % CUERPO -------------------------------------------------------------
 \mainmatter
 \pagenumbering{arabic}
 \fancychapterstyle
 
-\include{Chapters/chapter1} \cleardoublepage \include{Chapters/chapter2} \cleardoublepage \include{Chapters/chapter3} \cleardoublepage
-\include{Chapters/chapter4}
-\cleardoublepage
+\include{Chapters/chapter1} %\cleardoublepage 
+
+\include{Chapters/chapter2} %\cleardoublepage 
+
+\include{Chapters/chapter3} %\cleardoublepage
+
+\include{Chapters/chapter4} %\cleardoublepage
 
 
 % APÉNDICES ----------------------------------------------------------
 \appendix %estilo apéndices
 
-\include{Chapters/ejersStudium} \include{Appendixes/ejers} \cleardoublepage \include{Appendixes/examenes} \cleardoublepage
+\include{Chapters/ejersStudium}  \cleardoublepage 
+
+\include{Appendixes/ejers} \cleardoublepage 
+
+\include{Appendixes/examenes} \cleardoublepage
 
 
 \standardchapterstyle
