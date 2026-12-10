@@ -629,3 +629,124 @@ pensamos $X\subset X^*$ como un subconjunto de $X^*$ y $\infty \notin X$.
 \begin{obs}
     Intuitivamente, el espacio de Alexandroff puede ser pensado como la uni\'on del espacio original con un punto infinito, donde los conjuntos abiertos que contienen el punto infinito son aquellos cuyo complemento es compacto en el espacio original. Es decir, a $X$ le falta un punto para ser compacto. Por ejemplo, con $\bb R$, su compatificación de Alexandroff es homeomorfa a la circunferencia $S^1$ (o al círculo unitario en el plano), es decir, a $\bb R$ le falta ese punto para ser compacto (puede verse como el polo norte de $S^1$). Tambi\'en se puede ver como la recta proyectiva real $\bb P_{\bb R}^1$.  
 \end{obs}
+
+% 10/12/2026
+
+\begin{cor}
+Sea $X$ un espacio topológico. Entonces $X$ es localmente compacto y separado si y solo si $X$ es homeomorfo a un subespacio abierto de un espacio compacto y separado.
+\end{cor}
+
+\begin{dem} \,
+\begin{itemize}
+    \item[$\Rightarrow)$] Si $X$ es localmente compacto y separado, por el teorema de la compactificación de Alexandroff existe una inmersión topológica abierta $i \colon X \hookrightarrow X^*$, donde $X^*$ es compacto y separado. Por tanto, $X$ es homeomorfo al subespacio abierto $i(X) \subset X^*$.
+
+    \item[$\Leftarrow)$] Supongamos que existe un espacio compacto y separado $K$ y un abierto $U \subset K$ tales que $X \simeq U$. Como $K$ es compacto, en particular $K$ es localmente compacto y separado. Al ser $U$ un subespacio abierto de un espacio localmente compacto y separado, por el corolario anterior $U$ es localmente compacto y separado. Dado que ambas propiedades son topológicas (se conservan por homeomorfismos) y $X \simeq U$, concluimos que $X$ es localmente compacto y separado.
+\end{itemize}
+\end{dem}
+\section{Compacidad por l\'imites y por sucesiones}
+\begin{defi}
+Sea $X$ un espacio topológico:
+\begin{enumerate}
+    \item $X$ es \textbf{compacto por límites} (o \textbf{por acumulación}) si todo subespacio infinito $Y \subset X$ tiene al menos un punto de acumulación, es decir, $Y' \neq \emptyset$.
+    \item $X$ es \textbf{compacto por sucesiones} si toda sucesión $\{x_n\}_{n \in \bb N} \subset X$ posee al menos una subsucesión convergente $\{x_{n_p}\}_{p \in \bb N}$.
+\end{enumerate}
+\end{defi}
+
+\begin{ejem} \,
+\begin{itemize}
+    \item $\bb R$ no es compacto por límites: el subconjunto $Y = \bb N \subset \bb R$ es infinito, pero $\bb N' = \emptyset$. \emph{(En cambio, otros subconjuntos infinitos sí tienen puntos de acumulación, como $Y = \{1/n\}_{n \in \bb N} \subset \bb R$, que cumple $0 \in Y'$.)}
+    \item $\bb R$ no es compacto por sucesiones: la sucesión $\{x_n = n\}_{n \in \bb N} \subset \bb R$ no tiene ninguna subsucesión convergente. \emph{(En cambio, la sucesión $\{x_n = (-1)^n\}_{n \in \bb N} \subset \bb R$ sí admite subsucesiones convergentes, como $\{x_{2n} = (-1)^{2n}\}_{n \in \bb N} \to 1$.)}
+\end{itemize}
+\end{ejem}
+
+\begin{prop}
+Si $X$ es compacto, entonces $X$ es compacto por límites.
+\end{prop}
+
+\begin{dem}
+Sea $Y \subset X$ un subespacio infinito y supongamos por reducción al absurdo que $Y' = \emptyset$. Entonces, para cada $x \in X$ se tiene $x \notin Y'$, por lo que existe un abierto $U_x \subset X$ con $x \in U_x$ tal que
+\[
+    U_x \cap Y = \emptyset \quad \text{o bien} \quad U_x \cap Y = \{x\} \qquad (\text{es decir, } U_x \cap Y \subseteq \{x\}).
+\]
+La familia $\{U_x\}_{x \in X}$ forma un recubrimiento por abiertos de $X$ ($X = \bigcup_{x \in X} U_x$). Al ser $X$ compacto, existen finitos puntos $x_1, \ldots, x_n \in X$ tales que $X = U_{x_1} \cup \cdots \cup U_{x_n}$. Intersecando con $Y$:
+\[
+    Y = Y \cap \left(U_{x_1} \cup \cdots \cup U_{x_n}\right) = (\underbrace{Y \cap U_{x_1}}_{\subseteq x_1}) \cup \cdots \cup (\underbrace{Y \cap U_{x_n}}_{\subseteq x_n}) \subseteq \{x_1, \ldots, x_n\}.
+\]
+Luego $Y$ es finito, contradiciendo que $Y$ era infinito. Por tanto $Y' \neq \emptyset$ y $X$ es compacto por límites.
+\end{dem}
+
+Sea $X$ un espacio topológico metrizable, es decir, existe una métrica $d$ en $X$ tal que $\mc T_d = \mc T_X$.
+
+\begin{prop}
+Si $X$ es metrizable y compacto por límites, entonces $X$ es compacto por sucesiones.
+\end{prop}
+
+\begin{dem}
+Sea $\{x_n\}_{n \in \bb N} \subset X$ una sucesión en $X$, vista como la aplicación $f \colon \bb N \to X$ dada por $f(n) = x_n$, y consideremos su imagen $Y \coloneqq \{x_n \mid n \in \bb N\} = \operatorname{Im} f$. Distinguimos dos casos:
+\begin{itemize}
+    \item \textbf{Si $Y$ es finito:} podemos expresar $\bb N$ como una unión finita de fibras,
+    \[
+        \bb N = \bigcup_{x \in \operatorname{Im} f} f^{-1}(x).
+    \]
+    Al ser $\bb N$ infinito y la unión finita, existe algún $x \in \operatorname{Im} f$ tal que $f^{-1}(x) \subset \bb N$ es infinito. Ordenando sus elementos de forma estrictamente creciente, $f^{-1}(x) = \{n_p\}_{p \in \bb N}$ con $n_1 < n_2 < \cdots$, obtenemos la subsucesión constante $\{x_{n_p}\}_{p \in \bb N} = \{x\}$, que converge a $x$.
+
+    \item \textbf{Si $Y$ es infinito:} al ser $X$ compacto por límites, se cumple $Y' \neq \emptyset$, luego existe algún $x \in Y'$. Construimos recursivamente una subsucesión $\{x_{n_p}\}_{p \in \bb N}$ que converge a $x$:
+    \begin{itemize}
+        \item Para $p = 1$, como $x \in Y'$ y $B_d(x, 1)$ es un entorno abierto de $x$, existe $x_{n_1} \in B_d(x, 1) \cap Y$ con $x_{n_1} \neq x$.
+        \item Supuesto elegido $n_{p-1}$, como $X$ es metrizable (en particular $T_1$) y $x \in Y'$, la bola $B_d(x, 1/p)$ contiene infinitos puntos de $Y$. En particular, existe algún índice $n_p > n_{p-1}$ tal que $x_{n_p} \in B_d(x, 1/p) \cap Y$ con $x_{n_p} \neq x$.
+    \end{itemize}
+    De este modo $n_1 < n_2 < \cdots$ y $d(x_{n_p}, x) < \frac{1}{p}$ para todo $p \in \bb N$, por lo que la subsucesión $\{x_{n_p}\}_{p \in \bb N}$ converge a $x$.
+\end{itemize}
+En ambos casos la sucesión admite una subsucesión convergente, luego $X$ es compacto por sucesiones.
+\end{dem}
+
+\begin{teo}[de Heine-Borel-Lebesgue]
+Sea $X$ un espacio topológico metrizable. Las siguientes afirmaciones son equivalentes:
+\begin{enumerate}
+    \item $X$ es compacto.
+    \item $X$ es compacto por límites.
+    \item $X$ es compacto por sucesiones.
+\end{enumerate}
+\end{teo}
+
+\begin{dem} \,
+\begin{itemize}
+    \item $1) \Rightarrow 2)$ y $2) \Rightarrow 3)$ ya han sido probadas en las proposiciones anteriores.
+    \item Para demostrar $3) \Rightarrow 1)$, necesitaremos dos lemas previos.
+\end{itemize}
+\end{dem}
+
+\begin{lem}[1]
+Sea $X$ un espacio metrizable (con métrica $d$ tal que $\mc T_d = \mc T_X$) y compacto por sucesiones. Para todo $\varepsilon > 0$, existen puntos $x_1, \ldots, x_n \in X$ tales que
+\[
+    X = B_d(x_1, \varepsilon) \cup \cdots \cup B_d(x_n, \varepsilon).
+\]
+\end{lem}
+
+\begin{obs}
+El Lema 1 afirma que, si fijamos un radio $\varepsilon > 0$, existe un recubrimiento finito de $X$ por bolas de radio $\varepsilon$ (es decir, $X$ es totalmente acotado). Dado un recubrimiento por abiertos arbitrario $X = \bigcup_{i \in I} U_i$, para cada $x \in X$ existe $i \in I$ tal que $x \in U_i$ y, por tanto, un radio $\varepsilon_x > 0$ con $x \in B_d(x, \varepsilon_x) \subset U_i$, de modo que $X = \bigcup_{x \in X} B_d(x, \varepsilon_x)$. El problema es que el radio $\varepsilon_x$ varía con $x$; si pudiéramos encontrar un radio uniforme válido para todo $X$, el Lema 1 nos permitiría concluir directamente. Para eso introducimos el número de Lebesgue.
+\end{obs}
+
+\begin{defi}
+Sea $(X, d)$ un espacio métrico y sea $Y \subset X$ un subconjunto no vacío. Se define el \textbf{diámetro} de $Y$ como
+\[
+    D(Y) \coloneqq \sup \{d(y, y') \mid y, y' \in Y\} \in [0, +\infty].
+\]
+Decimos que $Y$ es \textbf{acotado} si y solo si $D(Y) < \infty$.
+\end{defi}
+
+\begin{defi}[Número de Lebesgue de un recubrimiento por abiertos]
+Sea $(X, d)$ un espacio métrico y $\{U_i\}_{i \in I}$ un recubrimiento por abiertos de $X$.
+\begin{itemize}
+    \item Se dice que $\{U_i\}_{i \in I}$ tiene \textbf{número de Lebesgue} $\delta \in \bb R^+$ ($\delta > 0$) si para todo subconjunto $Y \subset X$ con $D(Y) < \delta$ existe algún abierto $U_{i_Y} \in \{U_i\}_{i \in I}$ tal que $Y \subset U_{i_Y}$. \emph{(Intuitivamente, no hay abiertos arbitrariamente pequeños esenciales para cubrir: cualquier subconjunto de diámetro menor que $\delta$ cabe entero dentro de un abierto del recubrimiento.)}
+    \item Se dice que $(X, d)$ tiene la \textbf{propiedad del número de Lebesgue} si todo recubrimiento por abiertos de $X$ admite un número de Lebesgue.
+\end{itemize}
+\end{defi}
+
+\begin{obs}
+El número de Lebesgue de un recubrimiento no es único: si $\delta > 0$ es número de Lebesgue, entonces todo $\delta'$ con $0 < \delta' < \delta$ es también número de Lebesgue.
+\end{obs}
+
+\begin{lem}[2]
+Sea $X$ metrizable y $d$ una métrica con $\mc T_X = \mc T_d$. Si $X$ es compacto por sucesiones, entonces $(X, d)$ tiene la propiedad del número de Lebesgue.
+\end{lem}
