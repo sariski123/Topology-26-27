@@ -750,3 +750,92 @@ El número de Lebesgue de un recubrimiento no es único: si $\delta > 0$ es núm
 \begin{lem}[2]
 Sea $X$ metrizable y $d$ una métrica con $\mc T_X = \mc T_d$. Si $X$ es compacto por sucesiones, entonces $(X, d)$ tiene la propiedad del número de Lebesgue.
 \end{lem}
+
+%11/12/2026
+
+Supongamos $X$ siempre metrizable, $d$ m\'etrica en $X$ tal que $\mc T_d= \mc T_X$, enunci\'abamos
+\begin{lem}
+    [1] $X$ metrizble y compacto por sucesiones entonces para cada $\varepsilon > 0$, existen puntos $x_1, \ldots x_r \in X$ tal que $X = \bigcup_{i=1}^r B_d(x_i, \varepsilon)$.
+\end{lem}
+\begin{lem}
+    [2] $(X,d)$ m\'etrico y compacto por sucesiones entonces tiene la propiedad del nº de Lebesgue.
+
+    Si $X$ es metrizable elegimos una m\'etrica. Es decir, si $(X, \mc T_X)$ es metrizable y cps entonces $(X,d)$ con $\mc T_d = \mc T_X$ es cps.
+\end{lem}
+\begin{dem}
+[Heine-Borel-Lebesgue] Sea $\{U_i\}_{i\in I}$ recubrimiento por abiertos de $X$, $X = \bigcup_{i\in I} U_i$. Por el Lema 2, todo recubrimiento tiene un n\'umero de Lebesgue $\delta > 0$. Sea $\varepsilon = \delta/3$, aplicamos el Lema 1, existen $x_1, \ldots, x_r \in X$ tales que $X = \bigcup_{j=1}^r B_d(x_j, \varepsilon)$. Como $D(B_d(x_j, \varepsilon)) < 2\varepsilon = 2\delta/3 < \delta \, \Rightarrow \exists \, i_j \in I$ tal que $B_d(x_j, \varepsilon) \subset U_{i_j}$, luego $X = \bigcup_{j=1}^r B_d(x_j, \varepsilon) \subset \bigcup_{j=1}^r U_{i_j} \subset X$, son igualdades, y $\{U_{i_1}, \ldots, U_{i_r}\}$ es un subrecubrimiento finito de $\{U_i\}_{i\in I}$.
+\end{dem}
+
+\begin{dem}
+    [Lema (1)] Por reducción al absurdo, supongamos que existe $\varepsilon > 0$ tal que para todo $n \in \bb N$ no existen puntos $x_1, \ldots, x_n \in X$ con
+    \[
+        X = B_d(x_1, \varepsilon) \cup \cdots \cup B_d(x_n, \varepsilon).
+    \]
+    Sea $x_1 \in X$ un punto cualquiera. Como $X \neq B_d(x_1, \varepsilon)$, existe $x_2 \in X$ tal que $x_2 \notin B_d(x_1, \varepsilon) $ (i.e. $(d(x_2, x_1) \geq \varepsilon)$). As\'i $X\neq B_d(x_1, \varepsilon) \cup B_d(x_2, \varepsilon)$, luego existe $x_3 \in X$ tal que $x_3 \notin B_d(x_1, \varepsilon) \cup B_d(x_2, \varepsilon)$ (i.e. $d(x_3, x_1) \geq \varepsilon)$ y $d(x_3, x_2) \geq \varepsilon$). Continuando de esta manera, por inducci\'on, $\{x_1, \ldots, x_n\}\subset X$ tal que $d(x_i,x_j) \geq \varepsilon$ para todo $i\neq j$.
+    
+    As\'i, $X\neq \bigcup_{i=1}^n B_d(x_i, \varepsilon) \Rightarrow \exists \, x_{n+1} \in X$ con $x_{n+1} \notin \bigcup_{i=1}^n B_d(x_i, \varepsilon)$, es decir, $d(x_{n+1}, x_i) \geq \varepsilon$ para todo $i=1,\ldots,n$. Por tanto, $\{x_n\}_{n\in \bb N} \subset X$ es una sucesi\'on tal que $d(x_i,x_j) \geq \varepsilon$ para todo $i\neq j$. 
+    
+    Como $X$ es compacto por sucesiones, existe una subsucesi\'on $\{x_{n_p}\}_{p\in \bb N}\subset \{x_n\}_{n\in \bb N}$ convergente a un punto $x\in X$. Por la convergencia, dado $\varepsilon/2$ existe $p_0 \in \bb N$ tal que  para todo $p > p_0$, $d(x_{n_p}, x) < \varepsilon/2$. 
+
+    As\'i, $\forall p \geq p_0$, por la desigualdad triangular, se tiene
+    $$d(x_{n_p}, x_{n_{p_0}}) \leq d(x_{n_p}, x) + d(x, x_{n_{p_0}}) < \varepsilon/2 + \varepsilon/2 = \varepsilon$$
+    contradiciendo que $d(x_i,x_j) \geq \varepsilon$ para todo $i\neq j$. Por tanto, existe un n\'umero finito de puntos $x_1, \ldots, x_n \in X$ tal que $X = B_d(x_1, \varepsilon) \cup \cdots \cup B_d(x_n, \varepsilon)$.
+    \end{dem}
+    \begin{custom}
+        [Comentario sobre el Lema 2)] $X$ metrizable y cps $\Rightarrow$ $(X,d)$ tiene la propiedad del nº de Lebesgue. El rec\'iproco es acasi cierto. Añadiendo la hip\'otesis de que $X$ no tiene puntos aislados $\Rightarrow$ $(X,d)$ tiene la propiedad del nº de Lebesgue $\Rightarrow$ $X$ es cps.
+    \end{custom}
+    \begin{defi}
+        Un espacio topol\'ogico $X$ es Lindel\"of si todo recubrimiento por abiertos admite un subrecubrimiento numerable. 
+    \end{defi}
+    \begin{obs}
+        Si $X$ es metrizable, entonces la propiedad de Lindel\"of es equivalente al segundo axioma de numerabilidad (es decir, que todo punto tiene una base numerable de abiertos) y que $X$ es separable (es decir, que existe un subconjunto denso numerable).
+    \end{obs}
+    \begin{defi}
+        Dado un recubrimiento $\{U_i\}_{i \in I}$ de $X$, un refinamiento $\{V_j\}_{j \in J}$ de $\{U_i\}_{i \in I}$ es otro recubrimiento de $X$ tal que para todo $j \in J$ existe $i_j \in I$ con $V_j \subset U_{i_j}$.
+    \end{defi}
+    \begin{defi}
+        Un refinamiento $\{V_j\}_{j \in J}$ del recubrimiento $\{U_i\}_{i \in I}$ es localmente finito si para cada $x \in X$ existe abierto $U_x$ de $x$ tal que el conjunto $\{V_j \cap U_x = \emptyset\}$ para casi todo $j \in J$.
+    \end{defi}
+    \begin{defi}
+        Un espacio topológico $X$ es paracompacto si todo recubrimiento $\{U_i\}$ de $X$ por abiertos admite un refinamiento $\{V_j\}$ localmente finito.
+    \end{defi}
+    \begin{obs}
+        Un refinamiento de $U_i$ es el propio recubrimiento $\{U_i\}$, luego todo espacio topol\'ogico es paracompacto si todo recubrimiento por abiertos admite un refinamiento localmente finito, es decir, localmente compacto implica paracompacto. En particular, todo espacio metrizable es paracompacto. 
+    \end{obs}
+    \begin{obs}
+        $\bb R^n$ es paracompacto. 
+
+        $X$ paracompacto y $T_2$ $\Rightarrow$ normal.
+
+        $X$ Lindel\"of y regular $\Rightarrow$ normal.
+    \end{obs}
+    \begin{ejer}
+        $f: (X,d) \longrightarrow (Y,d')$ continua entre espacios m\'etricos. Si $X$ es compacto, entonces $f$ es uniformemente continua.
+    \end{ejer}
+    \begin{dem}
+        Sea $\varepsilon > 0$. Dado que $f$ es continua y $X$ es compacto, existe $\delta > 0$ tal que $d(x_1,x_2) < \delta$ implica $d'(f(x_1),f(x_2)) < \varepsilon$. 
+
+        Consideramos $X = \bigcup_{x'\in X} f^{-1}(B_d'(x', \varepsilon/2))$ que es un recubrimiento por abiertos de $X$, que es compacto, por tanto, compacto por sucesiones, luego el recubrimiento tiene n\'umero de Lebesgue $\delta > 0$.
+
+        Sean $x_1,x_2 \in X$ con $d(x_1,x_2) < \delta$. Entonces $A=\{x_1,x_2\} \subset X$ de forma que $D(A) = d(x_1,x_2) < \delta$, luego existe un $x' \in X$ tal que $A \subset f^{-1}(B_d'(x', \varepsilon/2))$, por tanto $f(x_1),f(x_2) \in B_d'(x', \varepsilon/2)$, luego $d'(f(x_1),f(x_2)) \leq d'(f(x_1),x) + d'(x',f(x_2)) <  \varepsilon/2 +  \varepsilon < \varepsilon$.
+    \end{dem}
+    \begin{ejer}
+        [158] Si $A\subset X$ es finito $\Rightarrow A$ es compacto.
+    \end{ejer}
+    \begin{dem}
+        Si $A\subset U_i$, como $A$ es finito $A = \{x_1, \ldots, x_n\}$, y para cada $x_j$ existe $i_j \in I$ tal que $x_j \in U_{i_j}$, luego $A \subset U_{i_1} \cup \ldots \cup U_{i_n}$ es un subrecubrimiento finito.
+    \end{dem}
+    \begin{ejer}
+    [159] Si $X$ es dicreto, entonces $X$ es compacto $\iff X$ es finito.
+    \end{ejer}
+    \begin{dem}\color{red}
+        Si $X$ es discreto, entonces $\{x\}$ es abierto para todo $x \in X$. Si $X$ es compacto, entonces el recubrimiento $\{x\}_{x \in X}$ admite un subrecubrimiento finito $\{x_1, \ldots, x_n\}$, luego $X = \{x_1, \ldots, x_n\}$ es finito. Recíprocamente, si $X$ es finito, entonces todo recubrimiento por abiertos admite un subrecubrimiento finito por el ejercicio anterior.
+    \end{dem}
+    \begin{ejer}
+        [175] Si $f: X\longrightarrow Y$ es contiua y epiyectiva entre compactos separados, entonces $f$ es un paso al cociente. Es decir, $Y$ es homeomorfo a $X/R_f$ con la relaci\'on de equivalencia $x\sim x' \iff f(x) = f(x')$. Es decir, que $\mc T_Y = \mc T^f = \{V \subset Y : f^{-1}(V) \in \mc T_X\}$.
+    \end{ejer}
+    \begin{dem}
+        Por ser $f$ continua, $\mc T_Y \subset \mc T^f$. 
+        
+        Sea $C \in \mc T^f$ cerrado $\iff f^{-1}(C)$ cerrado en $X$ y como $X$ es compacto, $f^{-1}(C)$ es compacto, por ser $f$ continua, $f(f^{-1}(C)) = C$ es compacto en $Y$, y como $Y$ es separado, $C$ es cerrado en $(Y, \mc T_Y)$. Luego $\mc T^f \subset \mc T_Y$, y por tanto $\mc T^f = \mc T_Y$.
+    \end{dem}
